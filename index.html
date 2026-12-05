@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Резервуар</title>
+  <meta name="description" content="Резервуар в Tiles Survive">
+  <link rel="icon" type="image/png" href="assets/icon-reservoir.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="lang-sw" role="group" aria-label="Язык / Language / 言語">
+    <button data-lang="ru" class="act">ru</button>
+    <button data-lang="en">en</button>
+    <button data-lang="ja">ja</button>
+  </div>
+
+  <div class="hero">
+    <div class="wrap hero-in">
+      <h1 class="sr-only" data-i18n="h1">Гайд по рейду на Резервуар · Tiles Survive</h1>
+      <div class="hero-art">
+        <img src="assets/hero-new.jpg" alt="Tiles Survive — гайд по рейду на Резервуар">
+        <div class="hero-overlay">
+          <span class="hero-kicker" data-i18n="kicker">Tiles Survive · гайд по рейду</span>
+          <span class="hero-title" data-i18n="heroTitle">Резервуар</span>
+        </div>
+      </div>
+      <div class="hero-roles">
+        <div class="role-card" style="--rc:var(--g1);--rcb:#fdeee6">
+          <div class="pic-slot"><img src="assets/icon-strike.png" alt="Помощники"></div>
+          <div class="role-t"><b data-i18n="r1t">Группа 1 · Помощники</b><span data-i18n="r1s">поддержка на точках</span></div>
+          <span class="role-n" data-i18n="ppl2">2 чел</span>
+        </div>
+        <div class="role-card" style="--rc:var(--g2);--rcb:#e8f1f9">
+          <div class="pic-slot"><img src="assets/icon-shield.png" alt="Защита зданий"></div>
+          <div class="role-t"><b data-i18n="r2t">Группа 2 · Защита</b><span data-i18n="r2s">держит здания</span></div>
+          <span class="role-n" data-i18n="pplN">основа</span>
+        </div>
+        <div class="role-card" style="--rc:var(--g3);--rcb:#e7f4ef">
+          <div class="pic-slot"><img src="assets/icon-barrels.png" alt="Бочки"></div>
+          <div class="role-t"><b data-i18n="r3t">Группа 3 · Бочки</b><span data-i18n="r3s">качает бочки</span></div>
+          <span class="role-n" data-i18n="ppl14">14+ чел</span>
+        </div>
+      </div>
+      <p class="hero-hint" data-i18n="heroHint">Тапай по меткам на карте — там всё расписано по объектам</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- MAP -->
+    <section id="map">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <img class="sec-emblem" src="assets/icon-map.png" alt="">
+        <h2 data-i18n="s1h">Карта боя</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s1tag">Тапай по меткам</span>
+      </div>
+      <div class="map-card">
+        <div class="map-toolbar">
+          <span class="t">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+            </svg>
+            <span data-i18n="mapToolbar">Объекты и задачи</span>
+          </span>
+          <div class="gfilters" id="gfilters">
+            <button class="gf act" data-g="all"><i style="background:var(--terra)"></i><span data-i18n="fAll">Все</span></button>
+            <button class="gf" data-g="1"><i></i><span data-i18n="f1">Помощники</span></button>
+            <button class="gf" data-g="2"><i></i><span data-i18n="f2">Средние</span></button>
+            <button class="gf" data-g="3"><i></i><span data-i18n="f3">Бочки</span></button>
+          </div>
+        </div>
+        <div class="map-flex">
+          <div class="map-stage">
+            <div class="map-view" id="mapView">
+              <div class="map-inner" id="mapInner">
+                <img src="assets/map.jpg" alt="Карта боя события Резервуар" draggable="false">
+                <!-- метки рендерятся скриптом -->
+              </div>
+            </div>
+            <div class="map-hint" id="mapHint" data-i18n="mapHint">Щипок — зум · тап по метке — состав</div>
+            <div class="zoom">
+              <button id="zoomFull" data-i18n-aria="zFull" aria-label="Во весь экран" title="Во весь экран">⛶</button>
+              <button id="zoomFit" data-i18n-aria="zFit" aria-label="Вся карта" title="Вся карта">⊡</button>
+              <button id="zoomIn" data-i18n-aria="zIn" aria-label="Приблизить">+</button>
+              <button id="zoomOut" data-i18n-aria="zOut" aria-label="Отдалить">−</button>
+            </div>
+          </div>
+          <aside class="map-panel" id="mapPanel">
+            <p class="ph" data-i18n="mapPh">Выбери метку на карте — здесь появится описание объекта и задачи групп.</p>
+          </aside>
+        </div>
+        <p class="map-note" data-i18n-html="mapNote"><b>Синие метки с буквами</b> — наши здания: на них стоят группы
+          A–F, состав виден прямо на карте (приблизь или тапни метку). <b>Зелёные</b> — бочки, общая группа 3.
+          <b>Красные</b> — точки противника.
+        </p>
+      </div>
+    </section>
+
+    <section id="groups">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 data-i18n="s2h">Группы и задачи</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s2tag">Тап — свернуть</span>
+      </div>
+      <div class="groups-grid">
+
+        <details class="gcard" open style="--gc:var(--g1);--gcb:#fdeee6">
+          <summary>
+            <span class="g-ico"><img src="assets/icon-strike.png" alt=""></span>
+            <span class="tt"><b data-i18n="g1t">Группа 1 · Помощники</b><small data-i18n="g1s">только 2 игрока</small></span>
+            <span class="g-plus">+</span>
+          </summary>
+          <div class="g-body">
+            <p data-i18n-html="g1p1">В помощники идут <b>только 3-й и 4-й по силе первого отряда</b> игроки. Они усиливают ключевые точки и подстраховывают защиту.</p>
+            <p data-i18n-html="g1p2">Помощники не летают сбивать таймеры. Их задача — <b>держать назначенную точку</b> и помогать рядом, если защита проседает.</p>
+            <p data-i18n-html="g1p3"><b>Захват точки — 5 секунд.</b> Долгих таймеров больше нет: точка либо наша, либо противника. Помощники стоят там, где их поставили.</p>
+            <div class="g-squads">
+              <span class="sq on" data-i18n="sq2">2 отряд</span>
+              <span class="sq on" data-i18n="sq3">3 отряд</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="gcard" open style="--gc:var(--g2);--gcb:#e8f1f9">
+          <summary>
+            <span class="g-ico"><img src="assets/icon-shield.png" alt=""></span>
+            <span class="tt"><b data-i18n="g2t">Группа 2 · Защита</b><small data-i18n="g2s">Контроль зданий</small></span>
+            <span class="g-plus">+</span>
+          </summary>
+          <div class="g-body">
+            <p data-i18n-html="g2p1">Обеспечиваем <b>контроль захваченных зданий</b>. Приоритет — <b>центральный резервуар</b>, <b>вертолетная площадка</b> и <b>военный завод</b>: на каждом по <b>три сильных игрока</b>.</p>
+            <p data-i18n-html="g2p2">Распределяемся по 2–3 человека, в каждой связке — <b>один защищающий</b>: он следит за гарнизоном и обновляет его релоком, если в гарнизоне <b>меньше 50%</b> — отошёл в сторону, вода качается дальше, а в гарнизон идёт уже полный отряд. Остальные 1–2 человека сжигают противника или выигрывают время на переотправку.</p>
+            <div class="g-squads">
+              <span class="sq on" data-i18n="sq1">1 отряд</span>
+              <span class="sq on" data-i18n="sq2">2 отряд</span>
+            </div>
+            <p style="margin-top:10px" data-i18n-html="g2p3">Если жгут: 1 и 2 дома, <b>3-й в гарнизон</b>. Если не жгут: в гарнизон 1 отряд, галочки на 2 и 3.</p>
+          </div>
+        </details>
+
+        <details class="gcard" open style="--gc:var(--g3);--gcb:#e7f4ef">
+          <summary>
+            <span class="g-ico"><img src="assets/icon-barrels.png" alt=""></span>
+            <span class="tt"><b data-i18n="g3t">Группа 3 · Фарм</b><small data-i18n="g3s">Качаем бочки</small></span>
+            <span class="g-plus">+</span>
+          </summary>
+          <div class="g-body">
+            <p data-i18n-html="g3p1">До появления бочек — <b>смотрим на карту и летим туда, где больше всего боёв</b>: сжигаем противников, садимся в гарнизоны, помогаем захватывать здания. Задача — набить <b>180 000 личных очков</b>: сидя на бочках, такой возможности не будет.</p>
+            <p data-i18n-html="g3p2">После появления бочек сидим <b>только на бочках</b>, отрядами 2–5. На бочки идут <b>все оставшиеся игроки</b>.</p>
+            <div class="g-squads">
+              <span class="sq on" data-i18n="sqHome">1 дома</span>
+              <span class="sq off" data-i18n="sq25">2–5 отряды</span>
+            </div>
+            <div class="g-warn" data-i18n="g3warn">1-й отряд всегда дома и с галочками на воротах — иначе телепорт за ленту собьёт сбор сразу с нескольких точек. Если противник сильный: качаем 3–5 отрядами, 1 и 2 дома.</div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- CENTER -->
+    <section id="center">
+      <div class="sec-head">
+        <img class="sec-emblem" src="assets/icon-reservoir.png" alt="">
+        <h2 data-i18n="s3h">Центральный резервуар</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s3tag">Три сильнейших</span>
+      </div>
+      <div class="scen">
+        <div class="scen-card" style="--sc:var(--g3)">
+          <span class="sc-if" data-i18n="scIf1">Кто стоит</span>
+          <h4 data-i18n="sc1h">Состав</h4>
+          <p data-i18n-html="sc1p">На центральном резервуаре сидят <b>три самых сильных игрока</b>, не считая помощников.</p>
+          <span class="verdict" data-i18n="sc1v">3 сильнейших</span>
+        </div>
+        <div class="scen-card" style="--sc:var(--g1)">
+          <span class="sc-if" data-i18n="scIf2">Задача</span>
+          <h4 data-i18n="sc2h">Тактика</h4>
+          <p data-i18n-html="sc2p">Никаких вылетов на сбитие таймера. <b>Захват — 5 секунд</b>: либо точка наша, либо противника. Держим центр и не покидаем его.</p>
+          <span class="verdict" data-i18n="sc2v">Держим точку</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROSTER -->
+    <section id="roster">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <img class="sec-emblem" src="assets/icon-squad.png" alt="">
+        <h2 data-i18n="s4h">Распределение игроков</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s4tag">Баланс по силам</span>
+      </div>
+      <div class="tbl-tools">
+        <input class="tbl-search" id="tblSearch" type="text" placeholder="Поиск по нику…" autocomplete="off" data-i18n-ph="searchPh">
+        <button class="flt act" data-g="all"><span data-i18n="fAll">Все</span></button>
+        <button class="flt" data-g="1"><span data-i18n="fg1">Группа 1</span></button>
+        <button class="flt" data-g="2"><span data-i18n="f2">Средние</span></button>
+        <button class="flt" data-g="3"><span data-i18n="f3">Бочки</span></button>
+      </div>
+      <div class="tbl-card">
+        <div class="tbl-scroll">
+          <table id="rosterTbl">
+            <thead>
+              <tr>
+                <th data-i18n="thPlayer">Игрок</th>
+                <th data-i18n="thGroup">Группа</th>
+                <th class="num">I</th>
+                <th class="num">II</th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="tbl-foot" data-i18n="tblFoot">I, II, III — сила отрядов · ✓ — отряд с галкой: остаётся на воротах · синяя буква — группа по точкам (A–F)</p>
+    </section>
+
+    <section id="assign">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <img class="sec-emblem" src="assets/icon-flag.png" alt="">
+        <h2 data-i18n="s5h">Назначение по точкам</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s5tag">Авто по силе · копируй состав</span>
+      </div>
+
+      <h3 class="as-sub s2"><i></i><span data-i18n="as2">Группа 2 · кто где стоит</span></h3>
+      <div class="as-tools">
+        <span class="as-hint" data-i18n="as2hint">Координация по буквам: центр — группа A, завод — B, вертолётка — C, дальше D–F по два человека. Иконка копирования — скопировать состав группы для чата.</span>
+      </div>
+      <div class="as-grid" id="asGrid"></div>
+
+      <h3 class="as-sub s1"><i></i><span data-i18n="as1">Помощники</span></h3>
+      <div class="as-tools">
+        <span class="as-hint" data-i18n="as1hint">3-й и 4-й по силе первого отряда. Стоят на назначенных точках и не летают сбивать таймеры.</span>
+      </div>
+      <div class="pair-grid" id="pairGrid"></div>
+
+      <div class="as-note">
+        <img class="as-note-ico" src="assets/icon-timer.png" alt="">
+        <div data-i18n-html="asNote"><b>Захват — 5 секунд.</b> Долгих таймеров нет: точка либо наша, либо противника. Поэтому не «сбиваем время», а <b>держим свои точки</b> и не покидаем их.</div>
+      </div>
+    </section>
+
+    <section id="reserve">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <img class="sec-emblem" src="assets/icon-swap.png" alt="">
+        <h2 data-i18n="s6h">Резерв · замены</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s6tag">Каждый выходит 1 раз</span>
+      </div>
+      <p class="res-hint" data-i18n-html="resHint">Замена делается <b>один раз за ивент</b>. Каждому резервисту уже подобран <b>ближайший по силе I отряда</b> игрок — тапни «Заменить», и резервист встанет в таблицу, на точку и в пары вместо выбывшего.</p>
+      <div class="res-grid" id="resGrid"></div>
+    </section>
+
+    <!-- TELEPORT -->
+    <section id="teleport">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <img class="sec-emblem" src="assets/icon-teleport.png" alt="">
+        <h2 data-i18n="s7h">Схема телепортации</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s7tag">Тапай по шагам</span>
+      </div>
+      <div class="tl" id="tlSteps">
+        <button class="tl-step free act" data-t="0">
+          <span class="t" data-i18n="tls1t">Минута 0</span>
+          <div class="v" data-i18n="tls1v">Бесплатно</div>
+        </button>
+        <button class="tl-step cost" data-t="1">
+          <span class="t" data-i18n="tls2t">Через 1 мин</span>
+          <div class="v" data-i18n="tls2v">1 релокатор</div>
+        </button>
+        <button class="tl-step free" data-t="2">
+          <span class="t" data-i18n="tls3t">Ещё через мин</span>
+          <div class="v" data-i18n="tls3v">Бесплатно</div>
+        </button>
+        <button class="tl-step free" data-t="3">
+          <span class="t" data-i18n="tls4t">Далее</span>
+          <div class="v" data-i18n="tls4v">Повторяем</div>
+        </button>
+      </div>
+      <div class="tl-desc" id="tlDesc" data-i18n-html="tl0"><b>Переместились бесплатно</b> — начался таймер перезарядки телепорта. Дальше действуем по схеме и экономим релокаторы и алмазы.</div>
+    </section>
+
+    <section id="checklist">
+      <div class="sec-head">
+        <span class="sec-num">08</span>
+        <img class="sec-emblem" src="assets/icon-checklist.png" alt="">
+        <h2 data-i18n="s8h">Перед боем</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s8tag">Чек-лист</span>
+      </div>
+      <div class="check" id="checkList">
+        <label><input type="checkbox"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span><span class="txt" data-i18n-html="ck1"><b>Глушитель разведки включён</b> — абсолютно все игроки, стоя за лентой до начала боя.</span></label>
+        <label><input type="checkbox"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span><span class="txt" data-i18n-html="ck2"><b>Галочки на отрядах проставлены</b> — по своей группе: Гр.1 → 2 и 3; Гр.2 → 1 и 2; Гр.3 → 1-й дома с галочками на воротах.</span></label>
+        <label><input type="checkbox"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span><span class="txt" data-i18n-html="ck3"><b>Знаю свою группу и задачу</b> — держим точки / контроль зданий / бочки.</span></label>
+        <label><input type="checkbox"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span><span class="txt" data-i18n-html="ck4"><b>Чат рейда открыт</b> — читаем внимательно с момента начала резервуара.</span></label>
+        <label><input type="checkbox"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg></span><span class="txt" data-i18n-html="ck5"><b>Релокаторы и релок готовы</b> — для схемы телепортации и обновления гарнизона.</span></label>
+        <div class="check-progress"><span id="cpText">Готовность 0 / 5</span>
+          <div class="cp-bar"><i id="cpBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="sec-head">
+        <span class="sec-num">09</span>
+        <img class="sec-emblem" src="assets/icon-rules.png" alt="">
+        <h2 data-i18n="s9h">Общие правила</h2>
+        <span class="rule"></span>
+        <span class="sec-tag" data-i18n="s9tag">Всё только по плану</span>
+      </div>
+      <div class="rules">
+        <div class="rule-card">
+          <h5><i></i><span data-i18n="doH">Делаем</span></h5>
+          <ul>
+            <li data-i18n-html="rl1"><b>Группы 2 и 3 держат свои точки</b> — бочки и точки захвата не покидаем.</li>
+            <li data-i18n-html="rl2"><b>Никто не летает сбивать таймеры</b> — захват идёт 5 секунд, это бессмысленно.</li>
+            <li data-i18n-html="rl3"><b>Читаем чат рейда</b> — он открывается в момент начала резервуара.</li>
+            <li data-i18n-html="rl4"><b>Защищающий обновляет гарнизон релоком</b>, если в нём меньше 50%.</li>
+            <li data-i18n-html="rl5"><b>Захват точки — 5 секунд</b>: либо точка наша, либо противника. Держим то, что заняли.</li>
+            <li data-i18n-html="rl6"><b>Телепортируемся по таймеру</b> — бесплатно / 1 релокатор / бесплатно.</li>
+          </ul>
+        </div>
+        <div class="rule-card red">
+          <h5><i></i><span data-i18n="dontH">Не делаем</span></h5>
+          <ul>
+            <li data-i18n-html="rn1"><b>Никуда с точек не бежим</b> и никого не спасаем — всё только по плану.</li>
+            <li data-i18n-html="rn2"><b>Помощники и средние не летят на сбитие</b> — такого манёвра больше нет.</li>
+            <li data-i18n-html="rn3"><b>Группа 3 не ставит 1-й отряд на бочки</b> — собьётся сбор с нескольких точек.</li>
+            <li data-i18n-html="rn4"><b>Не заходим без глушителя разведки</b> — ни один игрок.</li>
+            <li data-i18n-html="rn5"><b>Не тратим алмазы на телепорты</b> — есть бесконечная схема с релокаторами.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="wrap ft-in">
+      <p data-i18n="ft1">Резервуар · Tiles Survive · гайд по событию</p>
+      <p data-i18n="ft2">Вода побеждает камень</p>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="false">
+    <div class="grab"></div>
+    <button class="close" id="sheetClose" aria-label="Закрыть" data-i18n-aria="shClose">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+
+  <nav class="dock">
+    <a href="#map" data-i18n="dkMap">Карта</a>
+    <a href="#roster" data-i18n="dkRoster">Состав</a>
+    <a href="#assign" data-i18n="dkAssign">Точки</a>
+    <a href="#reserve" data-i18n="dkRes">Резерв</a>
+    <a href="#rules" data-i18n="dkRules">Правила</a>
+  </nav>
+
+  <script src="app.js" defer></script>
+
+</body>
+
+</html>
