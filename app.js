@@ -309,37 +309,38 @@ function t(k) { var L = __I18N[LANG] || __I18N.ru; return (L[k] !== undefined ? 
 
 /* ============ СОСТАВ ============ */
 var ROSTER = [
-  /* ===== ГРУППА 1 · ПОМОЩНИКИ (3-й и 4-й по силе I отряда) ===== */
+  /* ===== ГРУППА 1 · ПОМОЩНИКИ (2 игрока) ===== */
   { n: 'ᴀSᴀᴄʜᴀɴ さ3', g: 1, role: 'Помощники', p: [126, 106], gates: [2, 3] },
   { n: '✇Jet✇',       g: 1, role: 'Помощники', p: [132, 100], gates: [2, 3] },
 
-  /* ===== ГРУППА 2 · ЗАЩИТА (с силой) ===== */
+  /* ===== ГРУППА 2 · ЗАЩИТА (все «Основа» с силой, кроме бочек) ===== */
   { n: 'Ms᭄ᴅᴇvɪʟᵝᵒˢˢ', g: 2, role: 'Средние', p: [162, 142], gates: [] },
   { n: 'MigRa',        g: 2, role: 'Средние', p: [163, 120], gates: [] },
   { n: 'ニキマサ',      g: 2, role: 'Средние', p: [145, 105], gates: [] },
   { n: 'michu',        g: 2, role: 'Средние', p: [126, 94],  gates: [] },
   { n: 'Strike',       g: 2, role: 'Средние', p: [126, 96],  gates: [] },
-  { n: 'Pika',         g: 2, role: 'Средние', p: [121, 88],  gates: [] },
   { n: 'Повелитель',   g: 2, role: 'Средние', p: [117, 80],  gates: [] },
   { n: 'Elena',        g: 2, role: 'Средние', p: [112, 72],  gates: [] },
   { n: 'ПринцеssaДури',g: 2, role: 'Средние', p: [110, 79],  gates: [] },
   { n: 'Харон',        g: 2, role: 'Средние', p: [105, 96],  gates: [] },
+  { n: 'КАК ТО ТАК',   g: 2, role: 'Средние', p: [105, 74],  gates: [] },
   { n: 'KaNo',         g: 2, role: 'Средние', p: [103, 69],  gates: [] },
   { n: 'Chedrik',      g: 2, role: 'Средние', p: [101, 72],  gates: [] },
   { n: 'Вишенка',      g: 2, role: 'Средние', p: [96, 61],   gates: [] },
+  { n: 'Ryouokay ¿?',  g: 2, role: 'Средние', p: [95, 61],   gates: [] },
   { n: 'Vantera',      g: 2, role: 'Средние', p: [94, 62],   gates: [] },
   { n: 'maa.horoshaya',g: 2, role: 'Средние', p: [92, 74],   gates: [] },
   { n: 'Athena.',      g: 2, role: 'Средние', p: [89, 64],   gates: [] },
-  { n: 'Lilu',         g: 2, role: 'Средние', p: [80, 63],   gates: [] },
-  { n: 'Ана 4а',       g: 2, role: 'Средние', p: [79, 58],   gates: [] },
-  { n: 'ros',          g: 2, role: 'Средние', p: [76, 69],   gates: [] },
+  { n: 'Иван К',       g: 2, role: 'Средние', p: [84, 59],   gates: [] },
+  { n: '楓kaede',      g: 2, role: 'Средние', p: [81, 51],   gates: [] },
+  { n: 'Koalaty',      g: 2, role: 'Средние', p: null,       gates: [] },
 
-  /* ===== ГРУППА 3 · БОЧКИ (максимум 5) ===== */
-  { n: 'КАК ТО ТАК',   g: 3, role: 'Бочки', p: null, gates: [1] },
-  { n: 'Koalaty',      g: 3, role: 'Бочки', p: null, gates: [1] },
-  { n: 'Ryouokay ¿?',  g: 3, role: 'Бочки', p: null, gates: [1] },
-  { n: 'OUNCE',        g: 3, role: 'Бочки', p: [60, 55], gates: [1] },
-  { n: 'Annkor',       g: 3, role: 'Бочки', p: [80, 49], gates: [1] }
+  /* ===== ГРУППА 3 · БОЧКИ (ровно 5) ===== */
+  { n: 'Annkor',       g: 3, role: 'Бочки', p: [80, 49], gates: [1] },
+  { n: 'Коба',         g: 3, role: 'Бочки', p: [80, 51], gates: [1] },
+  { n: 'Lilu',         g: 3, role: 'Бочки', p: [80, 63], gates: [1] },
+  { n: 'Ана 4а',       g: 3, role: 'Бочки', p: [79, 58], gates: [1] },
+  { n: 'ros',          g: 3, role: 'Бочки', p: [76, 69], gates: [1] }
 ];
 
 var RES = [
@@ -347,13 +348,10 @@ var RES = [
   { n: 'Strawberry Moon',  p: null },
   { n: 'Milfa007',         p: null },
   { n: 'おっちゃん♡',       p: [84, 54] },
+  { n: 'Pika',             p: [121, 88] },
   { n: 'гусь.',            p: [86, 58] },
   { n: 'БеZумный♠',        p: null },
-  { n: 'Коба',             p: [80, 51] },
-  { n: 'Мила',             p: [75, 52] },
   { n: 'ミルフィーユ',      p: [72, 49] },
-  { n: 'p0n4i',            p: [74, 47] },
-  { n: 'Иван К',           p: [84, 59] },
   { n: 'Батон',            p: [75, 58] }
 ];
 RES.forEach(function (r) { r.used = false; r.sub = null; r._target = null; r.target = '' });
@@ -427,13 +425,14 @@ var BLDS = [
   { t: 'Центральный резервуар', n: 3, icon: 'star', prio: true, l: 'A' },
   { t: 'Военный завод', n: 3, icon: 'cross', prio: true, l: 'B' },
   { t: 'Вертолетная площадка', n: 3, icon: 'heli', prio: true, l: 'C' },
-  { t: 'Комплекс разработки', n: 2, icon: 'flask', l: 'D' },
-  { t: 'Солнечная электростанция', n: 2, icon: 'bolt', l: 'E' },
-  { t: 'Водоочистительный центр', n: 2, icon: 'drop', l: 'F' }
+  { t: 'Комплекс разработки', n: 4, icon: 'flask', l: 'D' },
+  { t: 'Солнечная электростанция', n: 4, icon: 'bolt', l: 'E' },
+  { t: 'Водоочистительный центр', n: 4, icon: 'drop', l: 'F' }
 ];
 var asState = [];
 function autoAssign() {
-  var want = [3, 3, 3, 2, 2, 2];
+  // A/B/C по 3, D/E/F по 4 — все 21 «средний» (с силой + Koalaty) заняты
+  var want = [3, 3, 3, 4, 4, 4];
   var srt = MID.slice().sort(function (a, b) { return (b[1] || 0) - (a[1] || 0) }), i = 0;
   asState = BLDS.map(function (b, bi) {
     var arr = srt.slice(i, i + want[bi]).map(function (m) { return m[0] });
@@ -705,7 +704,7 @@ renderRes();
       btns.forEach(function (x) { x.classList.remove('act') });
       b.classList.add('act');
       var f = b.dataset.g;
-      mkEls.forEach(function (el, i) {
+      mkEls.forEach(function (el) {
         var ok = f === 'all' || (el.dataset.g || '').split(',').indexOf(f) > -1;
         el.classList.toggle('dim', !ok);
       });
@@ -738,6 +737,146 @@ renderRes();
   });
 })();
 
+/* ============ КАРТА: ПАН, ЗУМ, FIT, FULL ============ */
+(function () {
+  var view = document.getElementById('mapView');
+  var innerEl = document.getElementById('mapInner');
+  var card = document.getElementById('mapCard');
+  var btnIn = document.getElementById('zoomIn');
+  var btnOut = document.getElementById('zoomOut');
+  var btnFit = document.getElementById('zoomFit');
+  var btnFull = document.getElementById('zoomFull');
+  if (!view || !innerEl) return;
+
+  var MAP_W = 1200;
+  var scale = 1, minS = 0.2, maxS = 4;
+  var tx = 0, ty = 0;
+  var startX = 0, startY = 0, startTx = 0, startTy = 0;
+  var dragging = false, moved = false;
+  var pinchD = 0, pinchS = 1;
+
+  function apply() {
+    innerEl.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    var zi = Math.max(0.55, Math.min(1.6, 1 / scale));
+    innerEl.style.setProperty('--zi', zi);
+    innerEl.classList.toggle('zin', scale > 0.9);
+  }
+
+  function clampPan() {
+    var vw = view.clientWidth, vh = view.clientHeight;
+    var w = MAP_W * scale, h = innerEl.offsetHeight * scale;
+    var minX = Math.min(0, vw - w), minY = Math.min(0, vh - h);
+    if (tx > 0) tx = 0; if (ty > 0) ty = 0;
+    if (tx < minX) tx = minX; if (ty < minY) ty = minY;
+  }
+
+  function fit() {
+    var vw = view.clientWidth;
+    scale = Math.max(minS, Math.min(maxS, vw / MAP_W));
+    tx = 0;
+    ty = Math.max(0, (view.clientHeight - innerEl.offsetHeight * scale) / 2);
+    apply();
+  }
+
+  function zoomAt(cx, cy, factor) {
+    var newS = Math.max(minS, Math.min(maxS, scale * factor));
+    if (newS === scale) return;
+    var k = newS / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = newS;
+    clampPan();
+    apply();
+  }
+
+  function centerOn(xPct, yPct) {
+    var vw = view.clientWidth, vh = view.clientHeight;
+    var px = MAP_W * xPct / 100 * scale;
+    var py = innerEl.offsetHeight * yPct / 100 * scale;
+    tx = vw / 2 - px;
+    ty = vh / 2 - py;
+    clampPan();
+    apply();
+  }
+
+  window.__mapCenter = centerOn;
+
+  view.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.zoom')) return;
+    dragging = true; moved = false;
+    startX = e.clientX; startY = e.clientY;
+    startTx = tx; startTy = ty;
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    tx = startTx + dx; ty = startTy + dy;
+    clampPan(); apply();
+  });
+  view.addEventListener('pointerup', function () {
+    dragging = false;
+    window.__panned = moved;
+    setTimeout(function () { window.__panned = false }, 0);
+  });
+  view.addEventListener('pointercancel', function () { dragging = false; });
+
+  view.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var r = view.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+  }, { passive: false });
+
+  view.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      pinchD = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      pinchS = scale;
+    }
+  }, { passive: true });
+  view.addEventListener('touchmove', function (e) {
+    if (e.touches.length === 2 && pinchD) {
+      e.preventDefault();
+      var d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      var r = view.getBoundingClientRect();
+      var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      var target = Math.max(minS, Math.min(maxS, pinchS * (d / pinchD)));
+      zoomAt(cx, cy, target / scale);
+    }
+  }, { passive: false });
+  view.addEventListener('touchend', function () { pinchD = 0; }, { passive: true });
+
+  if (btnIn) btnIn.addEventListener('click', function () {
+    zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1.25);
+  });
+  if (btnOut) btnOut.addEventListener('click', function () {
+    zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1 / 1.25);
+  });
+  if (btnFit) btnFit.addEventListener('click', fit);
+  if (btnFull) btnFull.addEventListener('click', function () {
+    if (!card) return;
+    var on = card.classList.toggle('full');
+    document.body.style.overflow = on ? 'hidden' : '';
+    setTimeout(fit, 50);
+  });
+
+  var img = innerEl.querySelector('img');
+  if (img) {
+    img.addEventListener('load', fit);
+    if (img.complete) fit();
+  } else {
+    fit();
+  }
+  window.addEventListener('resize', function () { if (!card.classList.contains('full')) fit(); });
+})();
+
 /* ============ ЯЗЫК ============ */
 function applyLang() {
   document.documentElement.lang = LANG;
@@ -755,10 +894,6 @@ function applyLang() {
   document.querySelectorAll('.lang-sw button').forEach(function (b) {
     b.classList.toggle('act', b.dataset.lang === LANG);
   });
-  document.querySelectorAll('.sec-emblem[data-bld]').forEach(function (img) {
-    var bi = +img.dataset.bld;
-    img.alt = bldT(bi);
-  });
 }
 document.querySelectorAll('.lang-sw button').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -768,7 +903,6 @@ document.querySelectorAll('.lang-sw button').forEach(function (b) {
     renderRoster(); renderBlds(); renderPairs(); renderRes();
     updateMapLabels();
     mkEls.forEach(function (el, i) { el.setAttribute('aria-label', markT(MARKS[i], i).t) });
-    document.querySelectorAll('.mk.open').forEach(function () { });
   });
 });
 applyLang();
