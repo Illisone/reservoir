@@ -307,8 +307,7 @@ window.__I18N = __I18N;
 
 function t(k) { var L = __I18N[LANG] || __I18N.ru; return (L[k] !== undefined ? L[k] : (__I18N.ru[k] !== undefined ? __I18N.ru[k] : k)) }
 
-/* ============ СОСТАВ (ОБНОВЛЁН) ============ */
-
+/* ============ СОСТАВ ============ */
 var ROSTER = [
   /* ===== ГРУППА 1 · ПОМОЩНИКИ (3-й и 4-й по силе I отряда) ===== */
   { n: 'ᴀSᴀᴄʜᴀɴ さ3', g: 1, role: 'Помощники', p: [126, 106], gates: [2, 3] },
@@ -320,7 +319,7 @@ var ROSTER = [
   { n: 'ニキマサ',      g: 2, role: 'Средние', p: [145, 105], gates: [] },
   { n: 'michu',        g: 2, role: 'Средние', p: [126, 94],  gates: [] },
   { n: 'Strike',       g: 2, role: 'Средние', p: [126, 96],  gates: [] },
-  { n: 'Pika',         g: 2, role: 'Средние', p: [121, 88],  gates: [] }, // из резерва, но с силой — можно оставить в основе
+  { n: 'Pika',         g: 2, role: 'Средние', p: [121, 88],  gates: [] },
   { n: 'Повелитель',   g: 2, role: 'Средние', p: [117, 80],  gates: [] },
   { n: 'Elena',        g: 2, role: 'Средние', p: [112, 72],  gates: [] },
   { n: 'ПринцеssaДури',g: 2, role: 'Средние', p: [110, 79],  gates: [] },
@@ -335,7 +334,7 @@ var ROSTER = [
   { n: 'Ана 4а',       g: 2, role: 'Средние', p: [79, 58],   gates: [] },
   { n: 'ros',          g: 2, role: 'Средние', p: [76, 69],   gates: [] },
 
-  /* ===== ГРУППА 3 · БОЧКИ (максимум 5, без силы — сюда) ===== */
+  /* ===== ГРУППА 3 · БОЧКИ (максимум 5) ===== */
   { n: 'КАК ТО ТАК',   g: 3, role: 'Бочки', p: null, gates: [1] },
   { n: 'Koalaty',      g: 3, role: 'Бочки', p: null, gates: [1] },
   { n: 'Ryouokay ¿?',  g: 3, role: 'Бочки', p: null, gates: [1] },
@@ -357,32 +356,40 @@ var RES = [
   { n: 'Иван К',           p: [84, 59] },
   { n: 'Батон',            p: [75, 58] }
 ];
-RES.forEach(function (r) { r.used = false; r.sub = null; r._target = null });
-
+RES.forEach(function (r) { r.used = false; r.sub = null; r._target = null; r.target = '' });
 
 var G3 = [], MID = [], G1A = [], G1H = [], PAIRS = [], STAGE_PAIRS = [], P = {};
 
-function gateCell(v, g) { return v == null ? '—' : (v + (g ? ' <span class="gate" title="Отряд остаётся на воротах">✓</span>' : '')) }
+function gateCell(v, g) {
+  if (v == null) return '—';
+  return v + (g ? ' <span class="gate" title="Отряд остаётся на воротах">✓</span>' : '');
+}
 function roleT(role) { var R = (window.__I18N && __I18N[LANG].roles) || {}; return R[role] || role }
+function valOf(v) { return v == null ? '—' : v }
 
 function renderRoster() {
   var tb = document.getElementById('rosterBody'); if (!tb) return; tb.innerHTML = '';
   ROSTER.forEach(function (r) {
     var tr = document.createElement('tr');
     tr.className = 'g' + r.g + (r.replaced || r.rs ? ' sub' : ''); tr.dataset.g = r.g;
-    tr.innerHTML = '<td class="name">' + r.n + (r.replaced ? '<span class="subnote">' + t('subFor') + ' ' + r.replaced + '</span>' : '') + (r.rs ? '<span class="subnote">' + t('subRs') + ' ' + r.rs + '</span>' : '') + '</td>'
-      + '<td><span class="gtag">' + roleT(r.role) + '</span>' + (r.replaced || r.rs ? '<span class="subtag">' + t('subtag') + '</span>' : '')
+    var p1 = r.p && r.p[0] != null ? r.p[0] : null;
+    var p2 = r.p && r.p[1] != null ? r.p[1] : null;
+    tr.innerHTML = '<td class="name">' + r.n
+      + (r.replaced ? '<span class="subnote">' + t('subFor') + ' ' + r.replaced + '</span>' : '')
+      + (r.rs ? '<span class="subnote">' + t('subRs') + ' ' + r.rs + '</span>' : '') + '</td>'
+      + '<td><span class="gtag">' + roleT(r.role) + '</span>'
+      + (r.replaced || r.rs ? '<span class="subtag">' + t('subtag') + '</span>' : '')
       + (r.g === 2 ? '<span class="gplace" data-p="' + r.n + '"></span>' : '') + '</td>'
-      + '<td class="num">' + gateCell(r.p[0], r.gates.indexOf(1) > -1) + '</td>'
-      + '<td class="num">' + gateCell(r.p[1], r.gates.indexOf(2) > -1) + '</td>';
+      + '<td class="num">' + gateCell(p1, r.gates.indexOf(1) > -1) + '</td>'
+      + '<td class="num">' + gateCell(p2, r.gates.indexOf(2) > -1) + '</td>';
     tb.appendChild(tr);
   });
 }
 
 function rebuildSquads() {
-  MID = ROSTER.filter(function (r) { return r.g === 2 }).map(function (r) { return [r.n, r.p[0]] });
-  G1A = ROSTER.filter(function (r) { return r.g === 1 }).map(function (r) { return [r.n, r.p[0]] });
-  G3 = ROSTER.filter(function (r) { return r.g === 3 }).map(function (r) { return r.n });
+  MID = ROSTER.filter(function (r) { return r.g === 2 }).map(function (r) { return [r.n, r.p && r.p[0] != null ? r.p[0] : 0] });
+  G1A = ROSTER.filter(function (r) { return r.g === 1 }).map(function (r) { return [r.n, r.p && r.p[0] != null ? r.p[0] : 0] });
+  G3 = ROSTER.filter(function (r) { return r.g === 3 }).slice(0, 5).map(function (r) { return r.n });
   P = {}; MID.forEach(function (m) { P[m[0]] = m[1] });
   PAIRS = [];
   STAGE_PAIRS = [];
@@ -426,15 +433,8 @@ var BLDS = [
 ];
 var asState = [];
 function autoAssign() {
-  // 1) сортируем группу 2 по силе I отряда (null — в конец)
-  var srt = MID.slice().sort(function (a, b) {
-    var av = a[1] == null ? -1 : a[1];
-    var bv = b[1] == null ? -1 : b[1];
-    return bv - av;
-  });
-
-  var want = [3, 3, 3, 2, 2, 2]; // центр, завод, вертолётка, D, E, F
-  var i = 0;
+  var want = [3, 3, 3, 2, 2, 2];
+  var srt = MID.slice().sort(function (a, b) { return (b[1] || 0) - (a[1] || 0) }), i = 0;
   asState = BLDS.map(function (b, bi) {
     var arr = srt.slice(i, i + want[bi]).map(function (m) { return m[0] });
     i += want[bi];
@@ -515,7 +515,7 @@ function renderBlds() {
   var place = {};
   BLDS.forEach(function (b, bi) {
     var names = asState[bi],
-      sum = names.reduce(function (a, n) { return a + P[n] }, 0),
+      sum = names.reduce(function (a, n) { return a + (P[n] || 0) }, 0),
       card = document.createElement('div');
     names.forEach(function (n) { place[n] = b.l });
     card.className = 'bld' + (b.prio ? ' prio' : '');
@@ -529,7 +529,7 @@ function renderBlds() {
     var slots = document.createElement('div'); slots.className = 'slots';
     names.forEach(function (n) {
       var c = document.createElement('span'); c.className = 'pl';
-      c.innerHTML = n + ' <small>' + P[n] + '</small>';
+      c.innerHTML = n + ' <small>' + valOf(P[n]) + '</small>';
       slots.appendChild(c);
     });
     card.appendChild(slots);
@@ -576,6 +576,11 @@ function placeOf(name) {
   for (var i = 0; i < BLDS.length; i++)if (asState[i] && asState[i].indexOf(name) > -1) return BLDS[i].l;
   return null;
 }
+function powerOf(name) {
+  var v = null;
+  ROSTER.forEach(function (r) { if (r.n === name && r.p) v = r.p[0] });
+  return v;
+}
 
 function computeResTargets() {
   var claimed = {};
@@ -583,279 +588,187 @@ function computeResTargets() {
   RES.forEach(function (res) {
     if (res.used || !res.target) return;
     var found = null;
-    ROSTER.forEach(function (r) { if (r.n === res.target && !r.replaced && !r.isRes && !found) found = r });
+    ROSTER.forEach(function (r) { if (r.n === res.target && !r.replaced && !found) found = r });
     if (found) { res._target = found; claimed[found.n] = true }
   });
   RES.forEach(function (res) {
     if (res.used || res._target) return;
     var best = null, bd = 1e9;
+    var rp = res.p && res.p[0] != null ? res.p[0] : 0;
     ROSTER.forEach(function (r) {
-      if (r.replaced || r.isRes || claimed[r.n] || r.n === res.n) return;
-      var d = Math.abs(r.p[0] - res.p[0]);
+      if (r.replaced || claimed[r.n] || r.n === res.n) return;
+      var rv = r.p && r.p[0] != null ? r.p[0] : 0;
+      var d = Math.abs(rv - rp);
       if (d < bd) { bd = d; best = r }
     });
     if (best) { res._target = best; claimed[best.n] = true }
   });
 }
 
-function findMatch(res) { return res._target || null }
-
-function doSub(i) {
-  var res = RES[i];
-  if (res.used || !res._target) return;
-  var tgt = res._target;
-  if (tgt.replaced || tgt.isRes) { computeResTargets(); renderRes(); return }
-  asState.forEach(function (arr) { var k = arr.indexOf(tgt.n); if (k > -1) arr[k] = res.n });
-  res.used = true; res.sub = tgt.n;
-  tgt.replaced = tgt.n; tgt.prevP = tgt.p; tgt.n = res.n; tgt.p = res.p.slice(); tgt.isRes = true;
-  rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
-}
-function undoSub(i) {
-  var res = RES[i]; if (!res.used) return;
-  var tgt = null;
-  ROSTER.forEach(function (r) { if (r.isRes && r.n === res.n && r.replaced === res.sub) tgt = r });
-  if (!tgt) return;
-  asState.forEach(function (arr) { var k = arr.indexOf(res.n); if (k > -1) arr[k] = tgt.replaced });
-  tgt.n = tgt.replaced; tgt.p = tgt.prevP; tgt.replaced = null; tgt.prevP = null; tgt.isRes = false;
-  res.used = false; res.sub = null;
-  rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
-}
 function renderRes() {
-  var g = document.getElementById('resGrid'); if (!g) return;
+  var box = document.getElementById('resGrid'); if (!box) return;
   computeResTargets();
-  g.innerHTML = '';
-  RES.forEach(function (res, i) {
+  box.innerHTML = '';
+  RES.forEach(function (res) {
+    var done = !!res.used;
+    var tgt = res._target;
     var card = document.createElement('div');
-    card.className = 'res-card' + (res.used ? ' done' : '');
-    var html = '<div class="res-head"><b>' + res.n + '</b><span class="res-p">' + res.p.join(' · ') + '</span></div>';
-    if (res.used) {
-      html += '<div class="res-match">' + t('resOut1') + ' <b>' + res.sub + '</b> — ' + t('resOut2') + '</div>'
-        + '<button class="res-btn undo">↩ ' + t('resUndo') + '</button>';
-    } else {
-      var m = findMatch(res);
-      if (m) {
-        var pl = m.g === 2 ? placeOf(m.n) : null;
-        var label = res.target ? t('resMatchTarget') : t('resMatch');
-        html += '<div class="res-match">' + label + ' <b>' + m.n + '</b> (' + m.p[0] + ') · ' + roleT(m.role) + (pl ? ', ' + t('grpL') + ' ' + pl : '') + '</div>'
-          + '<button class="res-btn">' + t('resBtn') + ' ' + m.n + ' → ' + res.n + '</button>';
-      } else html += '<div class="res-match">' + t('resNone') + '</div>';
-    }
-    card.innerHTML = html;
-    var btn = card.querySelector('.res-btn');
-    if (btn) btn.addEventListener('click', function () { res.used ? undoSub(i) : doSub(i) });
-    g.appendChild(card);
+    card.className = 'res-card' + (done ? ' done' : '');
+    var pTxt = res.p && res.p[0] != null ? res.p[0] : '—';
+    var matchTxt = tgt ? (tgt.n + ' (' + valOf(tgt.p && tgt.p[0]) + ')') : '—';
+    card.innerHTML = '<div class="res-head"><b>' + res.n + '</b>'
+      + '<span class="res-p">' + t('power') + ': ' + pTxt + '</span></div>'
+      + (done
+        ? '<p class="res-match">' + t('resOut1') + ' <b>' + res.sub + '</b> — ' + t('resOut2') + '</p>'
+        : '<p class="res-match">' + t('resMatchTarget') + ' <b>' + matchTxt + '</b></p>'
+        + '<label class="res-lbl">' + t('resMatchTarget') + '</label>'
+        + '<select class="res-sel" data-res="' + res.n + '">'
+        + '<option value="">—</option>'
+        + ROSTER.filter(function (r) { return !r.replaced }).map(function (r) {
+          return '<option value="' + r.n + '"' + (res.target === r.n ? ' selected' : '') + '>' + r.n + ' (' + valOf(r.p && r.p[0]) + ')</option>';
+        }).join('')
+        + '</select>'
+        + '<button class="res-btn" data-do="' + res.n + '">' + t('resBtn') + ' ' + (tgt ? tgt.n : '—') + '</button>')
+      + (done ? '<button class="res-btn undo" data-undo="' + res.n + '">' + t('resUndo') + '</button>' : '');
+    box.appendChild(card);
+  });
+  box.querySelectorAll('.res-sel').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var res = RES.filter(function (r) { return r.n === sel.dataset.res })[0];
+      if (res) { res.target = sel.value; renderRes(); }
+    });
+  });
+  box.querySelectorAll('[data-do]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var res = RES.filter(function (r) { return r.n === btn.dataset.do })[0];
+      if (!res || res.used) return;
+      computeResTargets();
+      var tgt = res._target;
+      if (!tgt) { alert(t('resNone')); return; }
+      tgt.replaced = res.n;
+      res.used = true; res.sub = tgt.n;
+      rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
+    });
+  });
+  box.querySelectorAll('[data-undo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var res = RES.filter(function (r) { return r.n === btn.dataset.undo })[0];
+      if (!res || !res.used) return;
+      ROSTER.forEach(function (r) { if (r.replaced === res.n) { delete r.replaced; } });
+      res.used = false; res.sub = null;
+      rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
+    });
   });
 }
 renderRes();
 
-/* фильтр групп на карте */
-document.getElementById('gfilters').addEventListener('click', function (e) {
-  var btn = e.target.closest('.gf'); if (!btn) return;
-  this.querySelectorAll('.gf').forEach(function (x) { x.classList.remove('act') });
-  btn.classList.add('act');
-  var g = btn.dataset.g;
-  document.querySelectorAll('.mk').forEach(function (mk) {
-    mk.classList.toggle('dim', g !== 'all' && mk.dataset.g.split(',').indexOf(g) === -1);
-  });
-});
-
-/* ============ ДВИЖОК КАРТЫ (без изменений) ============ */
+/* ============ ТЕЛЕПОРТ ============ */
 (function () {
-  var view = document.getElementById('mapView'),
-    W = 1200, H = 675,
-    s = 1, tx = 0, ty = 0, minS = .15, maxS = 4,
-    pts = new Map(), moved = false, pinchD = 0, pinchS = 1,
-    lastTap = 0, lastX = 0, lastY = 0;
-
-  function apply() {
-    inner.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
-    inner.style.setProperty('--zi', (1 / s).toFixed(3));
-    inner.classList.toggle('zin', s >= 0.6);
-  }
-  function clamp() {
-    var vw = view.clientWidth, vh = view.clientHeight;
-    if (W * s <= vw) tx = (vw - W * s) / 2; else tx = Math.min(0, Math.max(vw - W * s, tx));
-    if (H * s <= vh) ty = (vh - H * s) / 2; else ty = Math.min(0, Math.max(vh - H * s, ty));
-  }
-  function fit() {
-    var vw = view.clientWidth;
-    if (card.classList.contains('full')) {
-      var vh = view.clientHeight;
-      s = Math.min(vw / W, vh / H);
-      tx = (vw - W * s) / 2; ty = (vh - H * s) / 2;
-    } else {
-      s = vw / W;
-      view.style.height = Math.round(H * s) + 'px';
-      tx = 0; ty = Math.round((view.clientHeight - H * s) / 2);
-    }
-    apply();
-  }
-  function zoomAt(cx, cy, f) {
-    var ns = Math.min(maxS, Math.max(minS, s * f)), k = ns / s;
-    tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; s = ns;
-    clamp(); apply();
-  }
-  function center() { return [view.clientWidth / 2, view.clientHeight / 2] }
-  window.__mapCenter = function (px, py) {
-    var vw = view.clientWidth, vh = view.clientHeight;
-    if (s < 1.05) s = 1.05;
-    tx = vw / 2 - px / 100 * W * s; ty = vh / 2 - py / 100 * H * s;
-    clamp(); apply();
-  };
-
-  var downMk = null;
-  view.addEventListener('pointerdown', function (e) {
-    view.setPointerCapture(e.pointerId);
-    downMk = e.target.closest ? e.target.closest('.mk') : null;
-    pts.set(e.pointerId, [e.clientX, e.clientY]);
-    moved = false;
-    if (pts.size === 2) {
-      var a = [...pts.values()];
-      pinchD = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
-      pinchS = s;
-    }
-  });
-  view.addEventListener('pointermove', function (e) {
-    if (!pts.has(e.pointerId)) return;
-    var prev = pts.get(e.pointerId);
-    pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 1) {
-      var dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-      if (moved) { tx += dx; ty += dy; clamp(); apply(); }
-    } else if (pts.size === 2) {
-      moved = true;
-      var a = [...pts.values()];
-      var d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
-      var rect = view.getBoundingClientRect();
-      var cx = (a[0][0] + a[1][0]) / 2 - rect.left,
-        cy = (a[0][1] + a[1][1]) / 2 - rect.top;
-      if (pinchD > 0) {
-        var ns = Math.min(maxS, Math.max(minS, pinchS * (d / pinchD))), k = ns / s;
-        tx = cx - (cx - tx) * k; ty = (cy - (cy - ty) * k); s = ns;
-        clamp(); apply();
-      }
-    }
-  });
-  function up(e) {
-    if (pts.has(e.pointerId)) {
-      pts.delete(e.pointerId);
-      if (moved) { window.__panned = true; setTimeout(function () { window.__panned = false }, 60) }
-      else if (pts.size === 0 && downMk) { downMk.click() }
-      else if (pts.size === 0) {
-        var now = Date.now(), rect = view.getBoundingClientRect();
-        var x = e.clientX - rect.left, y = e.clientY - rect.top;
-        if (now - lastTap < 320 && Math.hypot(x - lastX, y - lastY) < 40) {
-          var c = center();
-          zoomAt(s < 1 ? c[0] : x, s < 1 ? c[1] : y, 1.8);
-          lastTap = 0;
-          window.__panned = true; setTimeout(function () { window.__panned = false }, 90);
-        } else { lastTap = now; lastX = x; lastY = y }
-      }
-    }
-  }
-  view.addEventListener('pointerup', up);
-  view.addEventListener('pointercancel', up);
-  view.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    var rect = view.getBoundingClientRect();
-    zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.15 : 0.87);
-  }, { passive: false });
-
-  document.getElementById('zoomIn').addEventListener('click', function () { var c = center(); zoomAt(c[0], c[1], 1.35) });
-  document.getElementById('zoomOut').addEventListener('click', function () { var c = center(); zoomAt(c[0], c[1], 0.74) });
-  document.getElementById('zoomFit').addEventListener('click', fit);
-  var card = view.closest('.map-card');
-  document.getElementById('zoomFull').addEventListener('click', function () {
-    card.classList.toggle('full');
-    document.body.style.overflow = card.classList.contains('full') ? 'hidden' : '';
-    setTimeout(fit, 60);
-  });
-
-  var hint = document.getElementById('mapHint');
-  view.addEventListener('pointerdown', function once() {
-    if (hint) hint.style.opacity = '0', setTimeout(function () { hint.style.display = 'none' }, 400);
-    view.removeEventListener('pointerdown', once);
-  });
-
-  window.addEventListener('load', fit);
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
-})();
-
-/* ============ ПОИСК + ФИЛЬТР (без изменений) ============ */
-(function () {
-  var q = document.getElementById('tblSearch'),
-    btns = [].slice.call(document.querySelectorAll('.tbl-tools .flt')),
-    g = 'all';
-  function apply() {
-    var needle = q.value.trim().toLowerCase(),
-      rows = [].slice.call(document.querySelectorAll('#rosterTbl tbody tr'));
-    rows.forEach(function (r) {
-      var okG = (g === 'all' || r.dataset.g === g),
-        okQ = !needle || r.querySelector('.name').textContent.toLowerCase().indexOf(needle) > -1;
-      r.style.display = (okG && okQ) ? '' : 'none';
-    });
-  }
-  q.addEventListener('input', apply);
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      btns.forEach(function (x) { x.classList.remove('act') });
-      b.classList.add('act'); g = b.dataset.g; apply();
-    });
-  });
-})();
-
-/* ============ ТЕЛЕПОРТЫ (без изменений) ============ */
-(function () {
-  var steps = [].slice.call(document.querySelectorAll('#tlSteps .tl-step')),
-    desc = document.getElementById('tlDesc');
-  function cur() { var a = document.querySelector('#tlSteps .tl-step.act'); return a ? +a.dataset.t : 0 }
-  window.__tlRefresh = function () { if (desc) desc.innerHTML = t('tl' + cur()) };
-  steps.forEach(function (s) {
+  var steps = document.querySelectorAll('.tl-step');
+  var desc = document.getElementById('tlDesc');
+  if (!steps.length || !desc) return;
+  var keys = ['tl0', 'tl1', 'tl2', 'tl3'];
+  steps.forEach(function (s, i) {
     s.addEventListener('click', function () {
       steps.forEach(function (x) { x.classList.remove('act') });
       s.classList.add('act');
-      desc.innerHTML = t('tl' + s.dataset.t);
+      desc.innerHTML = t(keys[i]);
+    });
+  });
+  steps[0].classList.add('act');
+  desc.innerHTML = t('tl0');
+})();
+
+/* ============ ЧЕК-ЛИСТ ============ */
+(function () {
+  var boxes = document.querySelectorAll('.check input');
+  var bar = document.querySelector('#cpBar i');
+  var lbl = document.getElementById('cpLbl');
+  if (!boxes.length || !bar || !lbl) return;
+  function upd() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++ });
+    var pct = Math.round(n / boxes.length * 100);
+    bar.style.width = pct + '%';
+    bar.style.background = pct === 100 ? 'var(--g3)' : 'var(--terra)';
+    lbl.textContent = t('cpReady') + ': ' + n + '/' + boxes.length + (pct === 100 ? t('cpDone') : '');
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', upd) });
+  upd();
+})();
+
+/* ============ ФИЛЬТРЫ КАРТЫ ============ */
+(function () {
+  var btns = document.querySelectorAll('.gf');
+  if (!btns.length) return;
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('act') });
+      b.classList.add('act');
+      var f = b.dataset.g;
+      mkEls.forEach(function (el, i) {
+        var ok = f === 'all' || (el.dataset.g || '').split(',').indexOf(f) > -1;
+        el.classList.toggle('dim', !ok);
+      });
     });
   });
 })();
 
-/* ============ ЧЕК-ЛИСТ (без изменений) ============ */
+/* ============ ТАБЛИЦА: ПОИСК И ФИЛЬТР ============ */
 (function () {
-  var boxes = [].slice.call(document.querySelectorAll('#checkList input[type=checkbox]')),
-    txt = document.getElementById('cpText'), bar = document.getElementById('cpBar');
-  function upd() {
-    var n = boxes.filter(function (b) { return b.checked }).length;
-    txt.textContent = t('cpReady') + ' ' + n + ' / ' + boxes.length + (n === boxes.length ? t('cpDone') : '');
-    bar.style.width = (n / boxes.length * 100) + '%';
-    bar.style.background = n === boxes.length ? 'var(--g3)' : 'var(--terra)';
+  var inp = document.getElementById('tblSearch');
+  var flts = document.querySelectorAll('.flt');
+  if (!inp) return;
+  function apply() {
+    var q = inp.value.trim().toLowerCase();
+    var f = document.querySelector('.flt.act') ? document.querySelector('.flt.act').dataset.g : 'all';
+    document.querySelectorAll('#rosterBody tr').forEach(function (tr) {
+      var name = tr.querySelector('.name').textContent.toLowerCase();
+      var okQ = !q || name.indexOf(q) > -1;
+      var okG = f === 'all' || tr.dataset.g === f;
+      tr.style.display = okQ && okG ? '' : 'none';
+    });
   }
-  window.__cpUpd = upd;
-  boxes.forEach(function (b) { b.addEventListener('change', upd) });
-})();
-
-/* ============ ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ============ */
-function applyI18n() {
-  document.documentElement.lang = LANG;
-  document.title = t('docTitle');
-  var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('docDesc'));
-  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')) });
-  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')) });
-  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')) });
-  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); el.setAttribute('aria-label', v); el.setAttribute('title', v) });
-  renderRoster(); renderBlds(); renderPairs(); renderRes();
-  MARKS.forEach(function (m, i) { if (mkEls[i]) mkEls[i].setAttribute('aria-label', markT(m, i).t) });
-  if (window.__tlRefresh) __tlRefresh();
-  if (window.__cpUpd) __cpUpd();
-  document.querySelectorAll('.lang-sw button').forEach(function (b) { b.classList.toggle('act', b.dataset.lang === LANG) });
-}
-function setLang(l) { if (l === LANG) return; LANG = l; try { localStorage.setItem('ts-lang', l) } catch (e) { } applyI18n() }
-(function () {
-  var sw = document.querySelector('.lang-sw'); if (!sw) return;
-  sw.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang);
+  inp.addEventListener('input', apply);
+  flts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      flts.forEach(function (x) { x.classList.remove('act') });
+      b.classList.add('act');
+      apply();
+    });
   });
 })();
-if (LANG !== 'ru') applyI18n(); else document.querySelectorAll('.lang-sw button').forEach(function (b) { b.classList.toggle('act', b.dataset.lang === 'ru') });
+
+/* ============ ЯЗЫК ============ */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = t('docTitle');
+  var md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', t('docDesc'));
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var k = el.dataset.i18n;
+    var v = t(k);
+    if (typeof v === 'string') el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+    el.setAttribute('placeholder', t(el.dataset.i18nPh));
+  });
+  document.querySelectorAll('.lang-sw button').forEach(function (b) {
+    b.classList.toggle('act', b.dataset.lang === LANG);
+  });
+  document.querySelectorAll('.sec-emblem[data-bld]').forEach(function (img) {
+    var bi = +img.dataset.bld;
+    img.alt = bldT(bi);
+  });
+}
+document.querySelectorAll('.lang-sw button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    LANG = b.dataset.lang;
+    try { localStorage.setItem('ts-lang', LANG) } catch (e) { }
+    applyLang();
+    renderRoster(); renderBlds(); renderPairs(); renderRes();
+    updateMapLabels();
+    mkEls.forEach(function (el, i) { el.setAttribute('aria-label', markT(MARKS[i], i).t) });
+    document.querySelectorAll('.mk.open').forEach(function () { });
+  });
+});
+applyLang();
