@@ -308,52 +308,57 @@ window.__I18N = __I18N;
 function t(k) { var L = __I18N[LANG] || __I18N.ru; return (L[k] !== undefined ? L[k] : (__I18N.ru[k] !== undefined ? __I18N.ru[k] : k)) }
 
 /* ============ СОСТАВ (ОБНОВЛЁН) ============ */
+
 var ROSTER = [
-  /* ===== ГРУППА 1 · ПОМОЩНИКИ (только 2 игрока: 3-й и 4-й по силе) ===== */
-  { n: 'ᴀSᴀᴄʜᴀɴ さ3', g: 1, role: 'Помощники', p: [124, 104], gates: [2, 3] },
-  { n: '✇Jet✇', g: 1, role: 'Помощники', p: [132, 99], gates: [2, 3] },
+  /* ===== ГРУППА 1 · ПОМОЩНИКИ (3-й и 4-й по силе I отряда) ===== */
+  { n: 'ᴀSᴀᴄʜᴀɴ さ3', g: 1, role: 'Помощники', p: [126, 106], gates: [2, 3] },
+  { n: '✇Jet✇',       g: 1, role: 'Помощники', p: [132, 100], gates: [2, 3] },
 
-  /* ===== ГРУППА 2 · ЗАЩИТА (все, кроме бочковых) ===== */
-  { n: 'Повелитель', g: 2, role: 'Средние', p: [114, 75], gates: [] },
-  { n: 'Chedrik', g: 2, role: 'Средние', p: [98, 68], gates: [] },
-  { n: 'KaNo', g: 2, role: 'Средние', p: [102, 65], gates: [] },
-  { n: 'ПринцеssaДури', g: 2, role: 'Средние', p: [106, 75], gates: [] },
-  { n: 'maa.horoshaya', g: 2, role: 'Средние', p: [90, 67], gates: [] },
-  { n: 'ニキマサ', g: 2, role: 'Средние', p: [144, 103], gates: [] },
-  { n: 'Strike', g: 2, role: 'Средние', p: [127, 96], gates: [] },
-  { n: 'MigRa', g: 2, role: 'Средние', p: [161, 117], gates: [] },
-  { n: 'Харон', g: 2, role: 'Средние', p: [105, 80], gates: [] },
-  { n: 'Elena', g: 2, role: 'Средние', p: [110, 71], gates: [] },
-  { n: 'ros', g: 2, role: 'Средние', p: [74, 67], gates: [] },
-  { n: 'Koalaty', g: 2, role: 'Средние', p: [80, 61], gates: [] },
-  { n: 'Valkyrie', g: 2, role: 'Средние', p: [73, 50], gates: [] },
-  { n: 'Вишенка', g: 2, role: 'Средние', p: [95, 60], gates: [] },
-  { n: 'Ана 4а', g: 2, role: 'Средние', p: [78, 57], gates: [] },
-  { n: 'Артемида', g: 2, role: 'Средние', p: [70, 50], gates: [] },
-  { n: 'Athena.', g: 2, role: 'Средние', p: [89, 63], gates: [] },
-  { n: 'EG Modo', g: 2, role: 'Средние', p: [79, 60], gates: [] },
-  { n: 'Lilu', g: 2, role: 'Средние', p: [88, 63], gates: [] },
-  { n: 'КАК ТО ТАК', g: 2, role: 'Средние', p: [101, 72], gates: [] },
-  { n: 'СЕДОЙ', g: 2, role: 'Средние', p: [102, 69], gates: [] },
-  { n: 'БеZумный♠', g: 2, role: 'Средние', p: [91, 56], gates: [] },
+  /* ===== ГРУППА 2 · ЗАЩИТА (с силой) ===== */
+  { n: 'Ms᭄ᴅᴇvɪʟᵝᵒˢˢ', g: 2, role: 'Средние', p: [162, 142], gates: [] },
+  { n: 'MigRa',        g: 2, role: 'Средние', p: [163, 120], gates: [] },
+  { n: 'ニキマサ',      g: 2, role: 'Средние', p: [145, 105], gates: [] },
+  { n: 'michu',        g: 2, role: 'Средние', p: [126, 94],  gates: [] },
+  { n: 'Strike',       g: 2, role: 'Средние', p: [126, 96],  gates: [] },
+  { n: 'Pika',         g: 2, role: 'Средние', p: [121, 88],  gates: [] }, // из резерва, но с силой — можно оставить в основе
+  { n: 'Повелитель',   g: 2, role: 'Средние', p: [117, 80],  gates: [] },
+  { n: 'Elena',        g: 2, role: 'Средние', p: [112, 72],  gates: [] },
+  { n: 'ПринцеssaДури',g: 2, role: 'Средние', p: [110, 79],  gates: [] },
+  { n: 'Харон',        g: 2, role: 'Средние', p: [105, 96],  gates: [] },
+  { n: 'KaNo',         g: 2, role: 'Средние', p: [103, 69],  gates: [] },
+  { n: 'Chedrik',      g: 2, role: 'Средние', p: [101, 72],  gates: [] },
+  { n: 'Вишенка',      g: 2, role: 'Средние', p: [96, 61],   gates: [] },
+  { n: 'Vantera',      g: 2, role: 'Средние', p: [94, 62],   gates: [] },
+  { n: 'maa.horoshaya',g: 2, role: 'Средние', p: [92, 74],   gates: [] },
+  { n: 'Athena.',      g: 2, role: 'Средние', p: [89, 64],   gates: [] },
+  { n: 'Lilu',         g: 2, role: 'Средние', p: [80, 63],   gates: [] },
+  { n: 'Ана 4а',       g: 2, role: 'Средние', p: [79, 58],   gates: [] },
+  { n: 'ros',          g: 2, role: 'Средние', p: [76, 69],   gates: [] },
 
-  /* ===== ГРУППА 3 · БОЧКИ (все оставшиеся) ===== */
-  { n: 'гусь.', g: 3, role: 'Бочки', p: [86, 55], gates: [1] },
-  { n: '楓kaede', g: 3, role: 'Бочки', p: [77, 51], gates: [1] },
-  { n: 'p0n4i', g: 3, role: 'Бочки', p: [72, 45], gates: [1] },
-  { n: 'いちご', g: 3, role: 'Бочки', p: [74, 46], gates: [1] }
+  /* ===== ГРУППА 3 · БОЧКИ (максимум 5, без силы — сюда) ===== */
+  { n: 'КАК ТО ТАК',   g: 3, role: 'Бочки', p: null, gates: [1] },
+  { n: 'Koalaty',      g: 3, role: 'Бочки', p: null, gates: [1] },
+  { n: 'Ryouokay ¿?',  g: 3, role: 'Бочки', p: null, gates: [1] },
+  { n: 'OUNCE',        g: 3, role: 'Бочки', p: [60, 55], gates: [1] },
+  { n: 'Annkor',       g: 3, role: 'Бочки', p: [80, 49], gates: [1] }
 ];
 
 var RES = [
-  { n: 'Golodranez', p: [102, 92] },
-  { n: 'おっちゃん♡', p: [82, 52] },
-  { n: 'Коба', p: [76, 51] },
-  { n: 'Мила', p: [74, 51] },
-  { n: '♡Б̶у̶л̶к̶а̶♡', p: [60, 50] },
-  { n: 'Иван К', p: [81, 57] },
-  { n: 'Батон', p: [58, 47] }
+  { n: 'Pepe',             p: null },
+  { n: 'Strawberry Moon',  p: null },
+  { n: 'Milfa007',         p: null },
+  { n: 'おっちゃん♡',       p: [84, 54] },
+  { n: 'гусь.',            p: [86, 58] },
+  { n: 'БеZумный♠',        p: null },
+  { n: 'Коба',             p: [80, 51] },
+  { n: 'Мила',             p: [75, 52] },
+  { n: 'ミルフィーユ',      p: [72, 49] },
+  { n: 'p0n4i',            p: [74, 47] },
+  { n: 'Иван К',           p: [84, 59] },
+  { n: 'Батон',            p: [75, 58] }
 ];
 RES.forEach(function (r) { r.used = false; r.sub = null; r._target = null });
+
 
 var G3 = [], MID = [], G1A = [], G1H = [], PAIRS = [], STAGE_PAIRS = [], P = {};
 
@@ -421,9 +426,20 @@ var BLDS = [
 ];
 var asState = [];
 function autoAssign() {
-  var want = [3, 3, 3, 2, 2, 2];
-  var srt = MID.slice().sort(function (a, b) { return b[1] - a[1] }), i = 0;
-  asState = BLDS.map(function (b) { var arr = srt.slice(i, i + b.n).map(function (m) { return m[0] }); i += b.n; return arr });
+  // 1) сортируем группу 2 по силе I отряда (null — в конец)
+  var srt = MID.slice().sort(function (a, b) {
+    var av = a[1] == null ? -1 : a[1];
+    var bv = b[1] == null ? -1 : b[1];
+    return bv - av;
+  });
+
+  var want = [3, 3, 3, 2, 2, 2]; // центр, завод, вертолётка, D, E, F
+  var i = 0;
+  asState = BLDS.map(function (b, bi) {
+    var arr = srt.slice(i, i + want[bi]).map(function (m) { return m[0] });
+    i += want[bi];
+    return arr;
+  });
 }
 
 var mkEls = [], bldMk = {};
