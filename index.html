@@ -26,7 +26,7 @@
       </svg>
     </div>
     <div class="tb-title">Резервуар<small>Tiles Survive · рейд</small></div>
-    <div class="tb-badge">RU · v2</div>
+    <div class="tb-badge">RU · v3</div>
   </div>
 </header>
 
@@ -41,13 +41,6 @@
         </div>
       </div>
       <div class="hero-roles">
-        <div class="role-card" style="--rc:#e05c2a;--rcb:rgba(224,92,42,.12)">
-          <span class="pic-slot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 8.5a3 3 0 1 1 0 6"/><path d="M18 20c0-2.6-1.2-4.4-3-5.2"/></svg>
-          </span>
-          <div class="role-t"><b data-i18n="r1t">Группа 1 · Помощники</b><span data-i18n="r1s">поддержка на точках</span></div>
-          <span class="role-n" data-i18n="ppl2">2 чел</span>
-        </div>
         <div class="role-card" style="--rc:#4a90c2;--rcb:rgba(74,144,194,.12)">
           <span class="pic-slot" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -72,7 +65,6 @@
   <a href="#map" data-i18n="dkMap">Карта</a>
   <a href="#roster" data-i18n="dkRoster">Состав</a>
   <a href="#assign" data-i18n="dkAssign">Точки</a>
-  <a href="#reserve" data-i18n="dkRes">Резерв</a>
   <a href="#rules" data-i18n="dkRules">Правила</a>
 </nav>
 
@@ -94,7 +86,6 @@
       </div>
       <div class="gfilters">
         <button class="gf act" data-g="all" type="button" data-i18n="fAll">Все</button>
-        <button class="gf" data-g="1" type="button"><i></i><span data-i18n="f1">Помощники</span></button>
         <button class="gf" data-g="2" type="button"><i></i><span data-i18n="f2">Средние</span></button>
         <button class="gf" data-g="3" type="button"><i></i><span data-i18n="f3">Бочки</span></button>
       </div>
@@ -134,25 +125,6 @@
   </div>
 
   <div class="groups-grid">
-    <details class="gcard" open style="--gc:#e05c2a;--gcb:rgba(224,92,42,.12)">
-      <summary>
-        <span class="g-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 8.5a3 3 0 1 1 0 6"/><path d="M18 20c0-2.6-1.2-4.4-3-5.2"/></svg>
-        </span>
-        <span class="tt"><b data-i18n="g1t">Группа 1 · Помощники</b><small data-i18n="g1s">только 2 игрока</small></span>
-        <span class="g-plus">+</span>
-      </summary>
-      <div class="g-body">
-        <p data-i18n="g1p1"></p>
-        <p data-i18n="g1p2"></p>
-        <p data-i18n="g1p3"></p>
-        <div class="g-squads">
-          <span class="sq on" data-i18n="sq2">2 отряд</span>
-          <span class="sq on" data-i18n="sq3">3 отряд</span>
-        </div>
-      </div>
-    </details>
-
     <details class="gcard" open style="--gc:#4a90c2;--gcb:rgba(74,144,194,.12)">
       <summary>
         <span class="g-ico" aria-hidden="true">
@@ -227,7 +199,6 @@
   <div class="tbl-tools">
     <input class="tbl-search" id="tblSearch" type="search" placeholder="Поиск по нику…" data-i18n-ph="searchPh">
     <button class="flt act" data-g="all" type="button" data-i18n="fAll">Все</button>
-    <button class="flt" data-g="1" type="button"><span data-i18n="fg1">Группа 1</span></button>
     <button class="flt" data-g="2" type="button"><span data-i18n="f2">Средние</span></button>
     <button class="flt" data-g="3" type="button"><span data-i18n="f3">Бочки</span></button>
   </div>
@@ -260,27 +231,13 @@
 
   <div class="as-tools">
     <button class="btn ghost" id="asReset" type="button">↻</button>
-    <span class="as-hint" data-i18n="as2hint">Координация по буквам: центр — группа A, завод — B, вертолётка — C, дальше D–F по два человека.</span>
+    <span class="as-hint" data-i18n="as2hint">Координация по буквам: центр — группа A, завод — B, вертолётка — C, дальше D–F.</span>
   </div>
 
   <div class="as-sub s2"><i></i><span data-i18n="as2">Группа 2 · кто где стоит</span></div>
   <div class="as-grid" id="asGrid"></div>
 
-  <div class="as-sub s1"><i></i><span data-i18n="as1">Помощники</span></div>
-  <div class="pair-grid" id="pairGrid"></div>
-
   <div class="as-note" data-i18n="asNote"></div>
-</section>
-
-<section id="reserve">
-  <div class="sec-head">
-    <span class="sec-num">6</span>
-    <h2 data-i18n="s6h">Резерв · замены</h2>
-    <span class="rule"></span>
-    <span class="sec-tag" data-i18n="s6tag">Каждый выходит 1 раз</span>
-  </div>
-  <p class="res-hint" data-i18n="resHint"></p>
-  <div class="res-grid" id="resGrid"></div>
 </section>
 
 <section id="teleport">

@@ -70,11 +70,9 @@ var __I18N = {
     searchPh: 'Поиск по нику…', fg1: 'Группа 1', thPlayer: 'Игрок', thGroup: 'Группа',
     tblFoot: 'I, II, III — сила отрядов · ✓ — отряд с галкой: остаётся на воротах · синяя буква — группа по точкам (A–F)',
     s5h: 'Назначение по точкам', s5tag: 'Авто по силе · копируй состав',
-    as2: 'Группа 2 · кто где стоит', as2hint: 'Координация по буквам: центр — группа A, завод — B, вертолётка — C, дальше D–F по два человека. Иконка копирования — скопировать состав группы для чата.',
+    as2: 'Группа 2 · кто где стоит', as2hint: 'Координация по буквам: центр — группа A, завод — B, вертолётка — C, дальше D–F. Иконка копирования — скопировать состав группы для чата.',
     as1: 'Помощники', as1hint: '3-й и 4-й по силе первого отряда. Стоят на назначенных точках и не летают сбивать таймеры.',
     asNote: '<b>Захват — 5 секунд.</b> Долгих таймеров нет: точка либо наша, либо противника. Поэтому не «сбиваем время», а <b>держим свои точки</b> и не покидаем их.',
-    s6h: 'Резерв · замены', s6tag: 'Каждый выходит 1 раз',
-    resHint: 'Замена делается <b>один раз за ивент</b>. Каждому резервисту подобран <b>уникальный игрок</b> — 1 резерв заменяет 1 игрока. Тапни «Заменить», и резервист встанет в таблицу, на точку и в пары вместо выбывшего.',
     s7h: 'Схема телепортации', s7tag: 'Тапай по шагам',
     tls1t: 'Минута 0', tls1v: 'Бесплатно', tls2t: 'Через 1 мин', tls2v: '1 релокатор', tls3t: 'Ещё через мин', tls3v: 'Бесплатно', tls4t: 'Далее', tls4v: 'Повторяем',
     tl0: '<b>Переместились бесплатно</b> — начался таймер перезарядки телепорта. Дальше действуем по схеме и экономим релокаторы и алмазы.',
@@ -101,15 +99,12 @@ var __I18N = {
     rn4: '<b>Не заходим без глушителя разведки</b> — ни один игрок.',
     rn5: '<b>Не тратим алмазы на телепорты</b> — есть бесконечная схема с релокаторами.',
     ft1: 'Резервуар · Tiles Survive · гайд по событию', ft2: 'Вода побеждает камень',
-    dkMap: 'Карта', dkRoster: 'Состав', dkAssign: 'Точки', dkRes: 'Резерв', dkRules: 'Правила',
+    dkMap: 'Карта', dkRoster: 'Состав', dkAssign: 'Точки', dkRules: 'Правила',
     zFull: 'Во весь экран', zFit: 'Вся карта', zIn: 'Приблизить', zOut: 'Отдалить', shClose: 'Закрыть',
     grp: 'Группа', grpL: 'группа',
     mkStand: 'Стоят сейчас:', mkShared: 'Общая группа:', mkSharedTail: 'рассаживаются сами по свободным бочкам.', mkBarrels: 'Бочки · группа 3',
-    power: 'Сила', showMap: 'Показать на карте', pair: 'Пара',
-    solo: 'Соло', soloNote: 'без напарника',
+    power: 'Сила', showMap: 'Показать на карте',
     and: 'и', copyBtn: 'Скопировать',
-    subFor: 'вместо', subRs: 'из резерва, за', subtag: 'резерв',
-    resMatch: 'Ближайший по силе I отряда:', resMatchTarget: 'Целевая замена:', resBtn: 'Заменить:', resOut1: 'Вышел вместо', resOut2: 'уже в таблице, на точке и в парах.', resUndo: 'Отменить замену', resNone: 'Некого заменять.',
     roles: { 'Помощники': 'Помощники', 'Средние': 'Средние', 'Бочки': 'Бочки' },
     blds: ['Центральный резервуар', 'Военный завод', 'Вертолетная площадка', 'Комплекс разработки', 'Солнечная электростанция', 'Водоочистительный центр'],
     marks: null
@@ -148,11 +143,9 @@ var __I18N = {
     searchPh: 'Search by nickname…', fg1: 'Group 1', thPlayer: 'Player', thGroup: 'Group',
     tblFoot: 'I, II, III — squad power · ✓ — checked squad: stays at the gates · blue letter — point group (A–F)',
     s5h: 'Point Assignments', s5tag: 'Auto by power · copy the roster',
-    as2: 'Group 2 · positions', as2hint: 'Coordination by letters: center — group A, factory — B, helipad — C, then D–F with two players each. The copy icon copies the group roster for the chat.',
+    as2: 'Group 2 · positions', as2hint: 'Coordination by letters: center — group A, factory — B, helipad — C, then D–F. The copy icon copies the group roster for the chat.',
     as1: 'Helpers', as1hint: 'The 3rd and 4th strongest of the first squads. They stay on assigned points and do not fly to break timers.',
     asNote: '<b>Capture takes 5 seconds.</b> There are no long timers: a point is either ours or the enemy\u2019s. So we don\u2019t \u201cbreak the time\u201d — we <b>hold our points</b> and never leave them.',
-    s6h: 'Reserve · Substitutions', s6tag: 'Each subs in once',
-    resHint: 'Substitution happens <b>once per event</b>. Each reserve player is matched with a <b>unique</b> player — 1 reserve replaces 1 player. Tap "Substitute" and the reserve takes his place in the table, on the point and in the pairs.',
     s7h: 'Teleport Scheme', s7tag: 'Tap the steps',
     tls1t: 'Minute 0', tls1v: 'Free', tls2t: 'After 1 min', tls2v: '1 relocator', tls3t: '1 more min', tls3v: 'Free', tls4t: 'Then', tls4v: 'Repeat',
     tl0: '<b>Teleported for free</b> — the teleport cooldown has started. Keep following the scheme to save relocators and gems.',
@@ -179,27 +172,24 @@ var __I18N = {
     rn4: '<b>No one enters without a scout jammer</b> — not a single player.',
     rn5: '<b>We don\u2019t spend gems on teleports</b> — there is an endless relocator scheme.',
     ft1: 'Reservoir · Tiles Survive · event guide', ft2: 'Water beats rock',
-    dkMap: 'Map', dkRoster: 'Roster', dkAssign: 'Points', dkRes: 'Reserve', dkRules: 'Rules',
+    dkMap: 'Map', dkRoster: 'Roster', dkAssign: 'Points', dkRules: 'Rules',
     zFull: 'Fullscreen', zFit: 'Fit map', zIn: 'Zoom in', zOut: 'Zoom out', shClose: 'Close',
     grp: 'Group', grpL: 'group',
     mkStand: 'Stationed now:', mkShared: 'Shared group:', mkSharedTail: 'players seat themselves on free barrels.', mkBarrels: 'Barrels · group 3',
-    power: 'Power', showMap: 'Show on map', pair: 'Pair',
-    solo: 'Solo', soloNote: 'no partner',
+    power: 'Power', showMap: 'Show on map',
     and: 'and', copyBtn: 'Copy',
-    subFor: 'replacing', subRs: 'from reserve for', subtag: 'reserve',
-    resMatch: 'Closest by squad I power:', resMatchTarget: 'Targeted substitution:', resBtn: 'Substitute:', resOut1: 'Subbed in for', resOut2: 'already in the table, on the point and in pairs.', resUndo: 'Undo substitution', resNone: 'No one to replace.',
     roles: { 'Помощники': 'Helpers', 'Средние': 'Mid', 'Бочки': 'Barrels' },
     blds: ['Central Reservoir', 'Munitions Factory', 'Abandoned Helipad', 'Dev Compound', 'Solar Power Station', 'Water Treatment Center'],
     marks: [
       { t: 'Central Reservoir', d: '<b>Three strongest players</b> hold the center. No timer-breaking flights: <b>capture takes 5 seconds</b>. Hold it and don\u2019t leave.' },
-      { t: 'Dev Compound · group D', d: 'Our building. Held by <b>group D</b> — two mid players. We never leave our point and don\u2019t fly to help.' },
-      { t: 'Munitions Factory · group B', d: '<b>Group 2 priority.</b> <b>Group B — three strong</b> mid players stand here. The defender refreshes the garrison with a reloc when it drops <b>below 50%</b>.' },
-      { t: 'Abandoned Helipad · group C', d: '<b>Group 2 priority</b> — the helipad from the plan, <b>group C</b> (three players) stands here. Keep the garrison full: if burned — squads 1 and 2 home, 3rd in garrison.' },
-      { t: 'Solar Power Station · group E', d: 'Our building. Held by <b>group E</b> — two players. We never leave our points and don\u2019t fly to help.' },
-      { t: 'Water Treatment Center · group F', d: 'Our building. Holding after capture — <b>group F</b> (two players).' },
-      { t: 'Water Treatment Center · group F', d: 'Our building. Holding after capture — <b>group F</b> (two players).' },
-      { t: 'Water Processing Plant', d: 'Capture point. Follow the plan: <b>helpers and mid players</b> hold it.' },
-      { t: 'Water Processing Plant', d: 'Capture point. Follow the plan: <b>helpers and mid players</b> hold it.' },
+      { t: 'Dev Compound · group D', d: 'Our building. Held by <b>group D</b>. We never leave our point and don\u2019t fly to help.' },
+      { t: 'Munitions Factory · group B', d: '<b>Group 2 priority.</b> <b>Group B</b> stands here. The defender refreshes the garrison with a reloc when it drops <b>below 50%</b>.' },
+      { t: 'Abandoned Helipad · group C', d: '<b>Group 2 priority</b> — the helipad from the plan, <b>group C</b> stands here. Keep the garrison full: if burned — squads 1 and 2 home, 3rd in garrison.' },
+      { t: 'Solar Power Station · group E', d: 'Our building. Held by <b>group E</b>. We never leave our points and don\u2019t fly to help.' },
+      { t: 'Water Treatment Center · group F', d: 'Our building. Holding after capture — <b>group F</b>.' },
+      { t: 'Water Treatment Center · group F', d: 'Our building. Holding after capture — <b>group F</b>.' },
+      { t: 'Water Processing Plant', d: 'Capture point. Follow the plan: <b>mid players</b> hold it.' },
+      { t: 'Water Processing Plant', d: 'Capture point. Follow the plan: <b>mid players</b> hold it.' },
       { t: 'Water Processing Plant · enemy', d: 'Enemy point. <b>We do not fly to break timers</b> — capture takes 5 seconds. Hold our own objects.' },
       { t: 'Water Processing Plant · enemy', d: 'Enemy point. <b>We do not fly to break timers</b> — capture takes 5 seconds. Hold our own objects.' },
       { t: 'Barrels · group 3', d: '<b>Group 3 is shared across all barrels.</b> Barrels appear during the event: seat yourselves on free ones, in squads 2–5. Squad 1 always stays home with gate checkmarks.' },
@@ -242,11 +232,9 @@ var __I18N = {
     searchPh: 'ニックネームで検索…', fg1: 'グループ1', thPlayer: 'プレイヤー', thGroup: 'グループ',
     tblFoot: 'I、II、III — 分隊戦力 · ✓ — チェック付き分隊：ゲートに残る · 青い文字 — ポイントグループ（A〜F）',
     s5h: 'ポイント配置', s5tag: '戦力で自動 · 編成をコピー',
-    as2: 'グループ2 · 配置', as2hint: '文字で連携：中央 — グループA、工場 — B、ヘリポート — C、以降D〜Fに各2人。コピーアイコンでグループ編成をチャット用にコピー。',
+    as2: 'グループ2 · 配置', as2hint: '文字で連携：中央 — グループA、工場 — B、ヘリポート — C、以降D〜F。コピーアイコンでグループ編成をチャット用にコピー。',
     as1: 'ヘルパー', as1hint: '第1分隊の戦力3位と4位。割り当てられた拠点に立ち、タイマー破壊には飛びません。',
     asNote: '<b>占領は5秒。</b>長いタイマーはありません：拠点は味方か敵のどちらかです。だから「時間を削る」のではなく、<b>自分の拠点を維持</b>し、離れません。',
-    s6h: 'リザーブ · 交代', s6tag: '各1回交代',
-    resHint: '交代は<b>イベント中1回</b>。各リザーブプレイヤーには<b>固有</b>のプレイヤーがマッチング — リザーブ1人がプレイヤー1人を交代。「交代」をタップすると、リザーブがテーブル、ポイント、ペアの代わりに入ります。',
     s7h: 'テレポートスキーム', s7tag: 'ステップをタップ',
     tls1t: '分0', tls1v: '無料', tls2t: '1分後', tls2v: 'リロケ1', tls3t: 'さらに1分後', tls3v: '無料', tls4t: '以降', tls4v: '繰り返し',
     tl0: '<b>無料でテレポート</b> — テレポートクールダウン開始。以降スキームに従い、リロケと宝石を節約。',
@@ -273,27 +261,24 @@ var __I18N = {
     rn4: '<b>偵察ジャマーなしで入らない</b> — 誰一人として。',
     rn5: '<b>テレポートに宝石を使わない</b> — リロケの無限スキームがある。',
     ft1: '貯水池 · Tiles Survive · イベント攻略', ft2: '水は岩に勝つ',
-    dkMap: 'マップ', dkRoster: '編成', dkAssign: 'ポイント', dkRes: 'リザーブ', dkRules: 'ルール',
+    dkMap: 'マップ', dkRoster: '編成', dkAssign: 'ポイント', dkRules: 'ルール',
     zFull: '全画面', zFit: '全体表示', zIn: '拡大', zOut: '縮小', shClose: '閉じる',
     grp: 'グループ', grpL: 'グループ',
     mkStand: '現在の配置：', mkShared: '共通グループ：', mkSharedTail: '空いているタルに自分で座ります。', mkBarrels: 'タル · グループ3',
-    power: '戦力', showMap: 'マップで表示', pair: 'ペア',
-    solo: 'ソロ', soloNote: 'パートナーなし',
+    power: '戦力', showMap: 'マップで表示',
     and: 'と', copyBtn: 'コピー',
-    subFor: 'の代わり：', subRs: 'リザーブから、代わりに', subtag: 'リザーブ',
-    resMatch: '分隊I戦力が最も近い：', resMatchTarget: '目標の交代：', resBtn: '交代：', resOut1: 'の代わりに出場：', resOut2: 'はすでにテーブル、ポイント、ペアに配置済み。', resUndo: '交代を取り消す', resNone: '交代対象がいません。',
     roles: { 'Помощники': 'ヘルパー', 'Средние': '中間', 'Бочки': 'タル' },
     blds: ['中央貯水池', '軍需工場', '放棄されたヘリポート', '開発複合施設', '太陽光発電所', '水処理センター'],
     marks: [
       { t: '中央貯水池', d: '<b>最強の3人</b>が中央を維持。タイマー破壊の飛行はなし：<b>占領は5秒</b>。維持して離れない。' },
-      { t: '開発複合施設 · グループD', d: '味方の建物。<b>グループD</b>が維持 — 中間プレイヤー2人。自分のポイントを離れず、助けにも行かない。' },
-      { t: '軍需工場 · グループB', d: '<b>グループ2の優先。</b>ここには<b>グループB — 強い中間3人</b>が配置。防衛役は駐屯地が<b>50%未満</b>になったらリロケで更新。' },
-      { t: '放棄されたヘリポート · グループC', d: '<b>グループ2の優先</b> — 計画のヘリポート、<b>グループC</b>（3人）が配置。駐屯地を満員に保つ：燃やされたら — 1と2は拠点、3番が駐屯地へ。' },
-      { t: '太陽光発電所 · グループE', d: '味方の建物。<b>グループE</b>が維持 — 2人。自分のポイントを離れず、助けにも行かない。' },
-      { t: '水処理センター · グループF', d: '味方の建物。占領後の維持 — <b>グループF</b>（2人）。' },
-      { t: '水処理センター · グループF', d: '味方の建物。占領後の維持 — <b>グループF</b>（2人）。' },
-      { t: '水処理プラント', d: '占領ポイント。計画通りに：<b>ヘルパーと中間</b>が維持。' },
-      { t: '水処理プラント', d: '占領ポイント。計画通りに：<b>ヘルパーと中間</b>が維持。' },
+      { t: '開発複合施設 · グループD', d: '味方の建物。<b>グループD</b>が維持。自分のポイントを離れず、助けにも行かない。' },
+      { t: '軍需工場 · グループB', d: '<b>グループ2の優先。</b><b>グループB</b>が配置。防衛役は駐屯地が<b>50%未満</b>になったらリロケで更新。' },
+      { t: '放棄されたヘリポート · グループC', d: '<b>グループ2の優先</b> — 計画のヘリポート、<b>グループC</b>が配置。駐屯地を満員に保つ：燃やされたら — 1と2は拠点、3番が駐屯地へ。' },
+      { t: '太陽光発電所 · グループE', d: '味方の建物。<b>グループE</b>が維持。自分のポイントを離れず、助けにも行かない。' },
+      { t: '水処理センター · グループF', d: '味方の建物。占領後の維持 — <b>グループF</b>。' },
+      { t: '水処理センター · グループF', d: '味方の建物。占領後の維持 — <b>グループF</b>。' },
+      { t: '水処理プラント', d: '占領ポイント。計画通りに：<b>中間</b>が維持。' },
+      { t: '水処理プラント', d: '占領ポイント。計画通りに：<b>中間</b>が維持。' },
       { t: '水処理プラント · 敵', d: '敵ポイント。<b>タイマー破壊には飛ばない</b> — 占領は5秒。自分のオブジェクトを維持。' },
       { t: '水処理プラント · 敵', d: '敵ポイント。<b>タイマー破壊には飛ばない</b> — 占領は5秒。自分のオブジェクトを維持。' },
       { t: 'タル · グループ3', d: '<b>グループ3はすべてのタルで共通。</b>タルはイベント中に出現：空いているものに自分で座り、分隊2〜5で。1番分隊は常に拠点でゲートにチェック。' },
@@ -307,54 +292,41 @@ window.__I18N = __I18N;
 
 function t(k) { var L = __I18N[LANG] || __I18N.ru; return (L[k] !== undefined ? L[k] : (__I18N.ru[k] !== undefined ? __I18N.ru[k] : k)) }
 
-/* ============ СОСТАВ ============ */
+/* ============ СОСТАВ (28 активных, без помощников и резерва) ============ */
 var ROSTER = [
-  /* ===== ГРУППА 1 · ПОМОЩНИКИ (2 игрока) ===== */
-  { n: 'ᴀSᴀᴄʜᴀɴ さ3', g: 1, role: 'Помощники', p: [126, 106], gates: [2, 3] },
-  { n: '✇Jet✇',       g: 1, role: 'Помощники', p: [132, 100], gates: [2, 3] },
-
-  /* ===== ГРУППА 2 · ЗАЩИТА (все «Основа» с силой, кроме бочек) ===== */
+  { n: 'iamnotokay',    g: 2, role: 'Средние', p: [185, 101], gates: [] },
+  { n: 'MigRa',         g: 2, role: 'Средние', p: [168, 124], gates: [] },
   { n: 'Ms᭄ᴅᴇvɪʟᵝᵒˢˢ', g: 2, role: 'Средние', p: [162, 142], gates: [] },
-  { n: 'MigRa',        g: 2, role: 'Средние', p: [163, 120], gates: [] },
-  { n: 'ニキマサ',      g: 2, role: 'Средние', p: [145, 105], gates: [] },
-  { n: 'michu',        g: 2, role: 'Средние', p: [126, 94],  gates: [] },
-  { n: 'Strike',       g: 2, role: 'Средние', p: [126, 96],  gates: [] },
-  { n: 'Повелитель',   g: 2, role: 'Средние', p: [117, 80],  gates: [] },
-  { n: 'Elena',        g: 2, role: 'Средние', p: [112, 72],  gates: [] },
-  { n: 'ПринцеssaДури',g: 2, role: 'Средние', p: [110, 79],  gates: [] },
-  { n: 'Харон',        g: 2, role: 'Средние', p: [105, 96],  gates: [] },
-  { n: 'КАК ТО ТАК',   g: 2, role: 'Средние', p: [105, 74],  gates: [] },
-  { n: 'KaNo',         g: 2, role: 'Средние', p: [103, 69],  gates: [] },
-  { n: 'Chedrik',      g: 2, role: 'Средние', p: [101, 72],  gates: [] },
-  { n: 'Вишенка',      g: 2, role: 'Средние', p: [96, 61],   gates: [] },
-  { n: 'Ryouokay ¿?',  g: 2, role: 'Средние', p: [95, 61],   gates: [] },
-  { n: 'Vantera',      g: 2, role: 'Средние', p: [94, 62],   gates: [] },
-  { n: 'maa.horoshaya',g: 2, role: 'Средние', p: [92, 74],   gates: [] },
-  { n: 'Athena.',      g: 2, role: 'Средние', p: [89, 64],   gates: [] },
-  { n: 'Иван К',       g: 2, role: 'Средние', p: [84, 59],   gates: [] },
-  { n: '楓kaede',      g: 2, role: 'Средние', p: [81, 51],   gates: [] },
-  { n: 'Koalaty',      g: 2, role: 'Средние', p: null,       gates: [] },
+  { n: 'ニキマサ',       g: 2, role: 'Средние', p: [150, 110], gates: [] },
+  { n: '✇Jet✇',        g: 2, role: 'Средние', p: [134, 103], gates: [] },
+  { n: 'Strike',        g: 2, role: 'Средние', p: [134, 100], gates: [] },
+  { n: 'ᴀSᴀᴄʜᴀɴ さ3',   g: 2, role: 'Средние', p: [127, 102], gates: [] },
+  { n: 'Pika',          g: 2, role: 'Средние', p: [123, 92],  gates: [] },
+  { n: 'Повелитель',    g: 2, role: 'Средние', p: [121, 83],  gates: [] },
+  { n: 'Elena',         g: 2, role: 'Средние', p: [114, 43],  gates: [] },
+  { n: 'Chedrik',       g: 2, role: 'Средние', p: [104, 75],  gates: [] },
+  { n: 'Харон',         g: 2, role: 'Средние', p: [104, 80],  gates: [] },
+  { n: 'Вишенка',       g: 2, role: 'Средние', p: [100, 67],  gates: [] },
+  { n: 'Vantera',       g: 2, role: 'Средние', p: [95, 63],   gates: [] },
+  { n: 'maa.horoshaya', g: 2, role: 'Средние', p: [93, 72],   gates: [] },
+  { n: 'Алиока',        g: 2, role: 'Средние', p: [93, 64],   gates: [] },
+  { n: 'Lilu',          g: 2, role: 'Средние', p: [89, 64],   gates: [] },
+  { n: '♡Б̶у̶л̶к̶а̶♡',   g: 2, role: 'Средние', p: [87, 60],   gates: [] },
+  { n: 'EG Modo',       g: 2, role: 'Средние', p: [86, 66],   gates: [] },
+  { n: 'おっちゃん♡',    g: 2, role: 'Средние', p: [84, 54],   gates: [] },
+  { n: '楓kaede',       g: 2, role: 'Средние', p: [83, 52],   gates: [] },
 
-  /* ===== ГРУППА 3 · БОЧКИ (ровно 5) ===== */
-  { n: 'Annkor',       g: 3, role: 'Бочки', p: [80, 49], gates: [1] },
-  { n: 'Коба',         g: 3, role: 'Бочки', p: [80, 51], gates: [1] },
-  { n: 'Lilu',         g: 3, role: 'Бочки', p: [80, 63], gates: [1] },
-  { n: 'Ана 4а',       g: 3, role: 'Бочки', p: [79, 58], gates: [1] },
-  { n: 'ros',          g: 3, role: 'Бочки', p: [76, 69], gates: [1] }
-];
+  /* ===== БОЧКИ (ровно 5) ===== */
+  { n: 'Koalaty',       g: 3, role: 'Бочки', p: [80, 61], gates: [1] },
+  { n: 'ros',           g: 3, role: 'Бочки', p: [77, 71], gates: [1] },
+  { n: 'Valkyrie',      g: 3, role: 'Бочки', p: [74, 52], gates: [1] },
+  { n: 'Leo$ DG',       g: 3, role: 'Бочки', p: [70, 70], gates: [1] },
+  { n: 'FanixRock',     g: 3, role: 'Бочки', p: [69, 45], gates: [1] },
 
-var RES = [
-  { n: 'Pepe',             p: null },
-  { n: 'Strawberry Moon',  p: null },
-  { n: 'Milfa007',         p: null },
-  { n: 'おっちゃん♡',       p: [84, 54] },
-  { n: 'Pika',             p: [121, 88] },
-  { n: 'гусь.',            p: [86, 58] },
-  { n: 'БеZумный♠',        p: null },
-  { n: 'ミルフィーユ',      p: [72, 49] },
-  { n: 'Батон',            p: [75, 58] }
+  /* ===== СВОБОДНЫЕ (не влезли в лимит бочек = 5) ===== */
+  { n: 'DAVID.',        g: 2, role: 'Средние', p: [58, 43],   gates: [] },
+  { n: 'Ядовитаᴿ',      g: 2, role: 'Средние', p: [56, 40],   gates: [] }
 ];
-RES.forEach(function (r) { r.used = false; r.sub = null; r._target = null; r.target = '' });
 
 var G3 = [], MID = [], G1A = [], G1H = [], PAIRS = [], STAGE_PAIRS = [], P = {};
 
@@ -369,14 +341,11 @@ function renderRoster() {
   var tb = document.getElementById('rosterBody'); if (!tb) return; tb.innerHTML = '';
   ROSTER.forEach(function (r) {
     var tr = document.createElement('tr');
-    tr.className = 'g' + r.g + (r.replaced || r.rs ? ' sub' : ''); tr.dataset.g = r.g;
+    tr.className = 'g' + r.g; tr.dataset.g = r.g;
     var p1 = r.p && r.p[0] != null ? r.p[0] : null;
     var p2 = r.p && r.p[1] != null ? r.p[1] : null;
-    tr.innerHTML = '<td class="name">' + r.n
-      + (r.replaced ? '<span class="subnote">' + t('subFor') + ' ' + r.replaced + '</span>' : '')
-      + (r.rs ? '<span class="subnote">' + t('subRs') + ' ' + r.rs + '</span>' : '') + '</td>'
+    tr.innerHTML = '<td class="name">' + r.n + '</td>'
       + '<td><span class="gtag">' + roleT(r.role) + '</span>'
-      + (r.replaced || r.rs ? '<span class="subtag">' + t('subtag') + '</span>' : '')
       + (r.g === 2 ? '<span class="gplace" data-p="' + r.n + '"></span>' : '') + '</td>'
       + '<td class="num">' + gateCell(p1, r.gates.indexOf(1) > -1) + '</td>'
       + '<td class="num">' + gateCell(p2, r.gates.indexOf(2) > -1) + '</td>';
@@ -386,7 +355,7 @@ function renderRoster() {
 
 function rebuildSquads() {
   MID = ROSTER.filter(function (r) { return r.g === 2 }).map(function (r) { return [r.n, r.p && r.p[0] != null ? r.p[0] : 0] });
-  G1A = ROSTER.filter(function (r) { return r.g === 1 }).map(function (r) { return [r.n, r.p && r.p[0] != null ? r.p[0] : 0] });
+  G1A = [];
   G3 = ROSTER.filter(function (r) { return r.g === 3 }).slice(0, 5).map(function (r) { return r.n });
   P = {}; MID.forEach(function (m) { P[m[0]] = m[1] });
   PAIRS = [];
@@ -404,10 +373,10 @@ var MARKS = [
   { x: 19.5, y: 24, icon: 'bolt', g: [2], ours: 1, bld: 4, t: 'Солнечная электростанция · группа E', d: '' },
   { x: 64, y: 19, icon: 'drop', g: [2], ours: 1, bld: 5, t: 'Водоочистительный центр · группа F', d: '' },
   { x: 34, y: 76.5, icon: 'drop', g: [2], ours: 1, bld: 5, t: 'Водоочистительный центр · группа F', d: '' },
-  { x: 32.5, y: 13, icon: 'drop', g: [1, 2], t: 'Водоперерабатывающий завод', d: '' },
-  { x: 75.5, y: 15.5, icon: 'drop', g: [1, 2], t: 'Водоперерабатывающий завод', d: '' },
-  { x: 24.5, y: 82, icon: 'drop', g: [1], enemy: 1, t: 'Водоперерабатывающий завод · противник', d: '' },
-  { x: 67, y: 84, icon: 'drop', g: [1], enemy: 1, t: 'Водоперерабатывающий завод · противник', d: '' },
+  { x: 32.5, y: 13, icon: 'drop', g: [2], t: 'Водоперерабатывающий завод', d: '' },
+  { x: 75.5, y: 15.5, icon: 'drop', g: [2], t: 'Водоперерабатывающий завод', d: '' },
+  { x: 24.5, y: 82, icon: 'drop', g: [2], enemy: 1, t: 'Водоперерабатывающий завод · противник', d: '' },
+  { x: 67, y: 84, icon: 'drop', g: [2], enemy: 1, t: 'Водоперерабатывающий завод · противник', d: '' },
   { x: 14, y: 55, icon: 'barrels', g: [3], g3: 1, dashed: 1, t: 'Бочки · группа 3', d: '' },
   { x: 47, y: 60, icon: 'barrels', g: [3], g3: 1, dashed: 1, t: 'Бочки · группа 3', d: '' },
   { x: 85, y: 40, icon: 'barrels', g: [3], g3: 1, dashed: 1, t: 'Бочки · группа 3', d: '' },
@@ -431,7 +400,6 @@ var BLDS = [
 ];
 var asState = [];
 function autoAssign() {
-  // A/B/C по 3, D/E/F по 4 — все 21 «средний» (с силой + Koalaty) заняты
   var want = [3, 3, 3, 4, 4, 4];
   var srt = MID.slice().sort(function (a, b) { return (b[1] || 0) - (a[1] || 0) }), i = 0;
   asState = BLDS.map(function (b, bi) {
@@ -548,118 +516,6 @@ function renderBlds() {
 }
 autoAssign(); renderBlds();
 var asR = document.getElementById('asReset'); if (asR) asR.addEventListener('click', function () { autoAssign(); renderBlds() });
-
-/* помощники */
-function renderPairs() {
-  var pg = document.getElementById('pairGrid'); pg.innerHTML = '';
-  G1A.forEach(function (s, i) {
-    var d = document.createElement('div'); d.className = 'pair';
-    d.innerHTML = '<div class="ph2">'
-      + '<span class="stage-n">' + (i + 1) + '</span>'
-      + '<b>' + roleT('Помощники') + ' ' + (i + 1) + '</b>'
-      + '<span class="sum">' + t('power') + ' ' + s[1] + '</span>'
-      + '<button class="copy-btn" type="button" title="' + t('copyBtn') + '" aria-label="' + t('copyBtn') + '">' + COPY_ICON + '</button>'
-      + '</div>'
-      + '<p class="who"><b>' + s[0] + '</b> (' + s[1] + ')</p>';
-    var cb = d.querySelector('.copy-btn');
-    cb.addEventListener('click', function () {
-      copyText(roleT('Помощники') + ' ' + (i + 1) + ': ' + s[0], cb);
-    });
-    pg.appendChild(d);
-  });
-}
-renderPairs();
-
-/* ============ РЕЗЕРВ ============ */
-function placeOf(name) {
-  for (var i = 0; i < BLDS.length; i++)if (asState[i] && asState[i].indexOf(name) > -1) return BLDS[i].l;
-  return null;
-}
-function powerOf(name) {
-  var v = null;
-  ROSTER.forEach(function (r) { if (r.n === name && r.p) v = r.p[0] });
-  return v;
-}
-
-function computeResTargets() {
-  var claimed = {};
-  RES.forEach(function (res) { res._target = null });
-  RES.forEach(function (res) {
-    if (res.used || !res.target) return;
-    var found = null;
-    ROSTER.forEach(function (r) { if (r.n === res.target && !r.replaced && !found) found = r });
-    if (found) { res._target = found; claimed[found.n] = true }
-  });
-  RES.forEach(function (res) {
-    if (res.used || res._target) return;
-    var best = null, bd = 1e9;
-    var rp = res.p && res.p[0] != null ? res.p[0] : 0;
-    ROSTER.forEach(function (r) {
-      if (r.replaced || claimed[r.n] || r.n === res.n) return;
-      var rv = r.p && r.p[0] != null ? r.p[0] : 0;
-      var d = Math.abs(rv - rp);
-      if (d < bd) { bd = d; best = r }
-    });
-    if (best) { res._target = best; claimed[best.n] = true }
-  });
-}
-
-function renderRes() {
-  var box = document.getElementById('resGrid'); if (!box) return;
-  computeResTargets();
-  box.innerHTML = '';
-  RES.forEach(function (res) {
-    var done = !!res.used;
-    var tgt = res._target;
-    var card = document.createElement('div');
-    card.className = 'res-card' + (done ? ' done' : '');
-    var pTxt = res.p && res.p[0] != null ? res.p[0] : '—';
-    var matchTxt = tgt ? (tgt.n + ' (' + valOf(tgt.p && tgt.p[0]) + ')') : '—';
-    card.innerHTML = '<div class="res-head"><b>' + res.n + '</b>'
-      + '<span class="res-p">' + t('power') + ': ' + pTxt + '</span></div>'
-      + (done
-        ? '<p class="res-match">' + t('resOut1') + ' <b>' + res.sub + '</b> — ' + t('resOut2') + '</p>'
-        : '<p class="res-match">' + t('resMatchTarget') + ' <b>' + matchTxt + '</b></p>'
-        + '<label class="res-lbl">' + t('resMatchTarget') + '</label>'
-        + '<select class="res-sel" data-res="' + res.n + '">'
-        + '<option value="">—</option>'
-        + ROSTER.filter(function (r) { return !r.replaced }).map(function (r) {
-          return '<option value="' + r.n + '"' + (res.target === r.n ? ' selected' : '') + '>' + r.n + ' (' + valOf(r.p && r.p[0]) + ')</option>';
-        }).join('')
-        + '</select>'
-        + '<button class="res-btn" data-do="' + res.n + '">' + t('resBtn') + ' ' + (tgt ? tgt.n : '—') + '</button>')
-      + (done ? '<button class="res-btn undo" data-undo="' + res.n + '">' + t('resUndo') + '</button>' : '');
-    box.appendChild(card);
-  });
-  box.querySelectorAll('.res-sel').forEach(function (sel) {
-    sel.addEventListener('change', function () {
-      var res = RES.filter(function (r) { return r.n === sel.dataset.res })[0];
-      if (res) { res.target = sel.value; renderRes(); }
-    });
-  });
-  box.querySelectorAll('[data-do]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var res = RES.filter(function (r) { return r.n === btn.dataset.do })[0];
-      if (!res || res.used) return;
-      computeResTargets();
-      var tgt = res._target;
-      if (!tgt) { alert(t('resNone')); return; }
-      tgt.replaced = res.n;
-      res.used = true; res.sub = tgt.n;
-      rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
-    });
-  });
-  box.querySelectorAll('[data-undo]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var res = RES.filter(function (r) { return r.n === btn.dataset.undo })[0];
-      if (!res || !res.used) return;
-      ROSTER.forEach(function (r) { if (r.replaced === res.n) { delete r.replaced; } });
-      res.used = false; res.sub = null;
-      rebuildSquads(); renderRoster(); renderBlds(); renderPairs(); renderRes();
-    });
-  });
-}
-renderRes();
 
 /* ============ ТЕЛЕПОРТ ============ */
 (function () {
@@ -900,7 +756,7 @@ document.querySelectorAll('.lang-sw button').forEach(function (b) {
     LANG = b.dataset.lang;
     try { localStorage.setItem('ts-lang', LANG) } catch (e) { }
     applyLang();
-    renderRoster(); renderBlds(); renderPairs(); renderRes();
+    renderRoster(); renderBlds();
     updateMapLabels();
     mkEls.forEach(function (el, i) { el.setAttribute('aria-label', markT(MARKS[i], i).t) });
   });
