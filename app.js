@@ -292,7 +292,7 @@ window.__I18N = __I18N;
 
 function t(k) { var L = __I18N[LANG] || __I18N.ru; return (L[k] !== undefined ? L[k] : (__I18N.ru[k] !== undefined ? __I18N.ru[k] : k)) }
 
-/* ============ СОСТАВ (28 активных, без помощников и резерва) ============ */
+/* ============ СОСТАВ (28 активных, DAVID. и Ядовитаᴿ — на бочки) ============ */
 var ROSTER = [
   { n: 'iamnotokay',    g: 2, role: 'Средние', p: [185, 101], gates: [] },
   { n: 'MigRa',         g: 2, role: 'Средние', p: [168, 124], gates: [] },
@@ -316,16 +316,14 @@ var ROSTER = [
   { n: 'おっちゃん♡',    g: 2, role: 'Средние', p: [84, 54],   gates: [] },
   { n: '楓kaede',       g: 2, role: 'Средние', p: [83, 52],   gates: [] },
 
-  /* ===== БОЧКИ (ровно 5) ===== */
+  /* ===== БОЧКИ (7: 5 + DAVID. и Ядовитаᴿ) ===== */
   { n: 'Koalaty',       g: 3, role: 'Бочки', p: [80, 61], gates: [1] },
   { n: 'ros',           g: 3, role: 'Бочки', p: [77, 71], gates: [1] },
   { n: 'Valkyrie',      g: 3, role: 'Бочки', p: [74, 52], gates: [1] },
   { n: 'Leo$ DG',       g: 3, role: 'Бочки', p: [70, 70], gates: [1] },
   { n: 'FanixRock',     g: 3, role: 'Бочки', p: [69, 45], gates: [1] },
-
-  /* ===== СВОБОДНЫЕ (не влезли в лимит бочек = 5) ===== */
-  { n: 'DAVID.',        g: 2, role: 'Средние', p: [58, 43],   gates: [] },
-  { n: 'Ядовитаᴿ',      g: 2, role: 'Средние', p: [56, 40],   gates: [] }
+  { n: 'DAVID.',        g: 3, role: 'Бочки', p: [58, 43], gates: [1] },
+  { n: 'Ядовитаᴿ',      g: 3, role: 'Бочки', p: [56, 40], gates: [1] }
 ];
 
 var G3 = [], MID = [], G1A = [], G1H = [], PAIRS = [], STAGE_PAIRS = [], P = {};
@@ -356,7 +354,7 @@ function renderRoster() {
 function rebuildSquads() {
   MID = ROSTER.filter(function (r) { return r.g === 2 }).map(function (r) { return [r.n, r.p && r.p[0] != null ? r.p[0] : 0] });
   G1A = [];
-  G3 = ROSTER.filter(function (r) { return r.g === 3 }).slice(0, 5).map(function (r) { return r.n });
+  G3 = ROSTER.filter(function (r) { return r.g === 3 }).map(function (r) { return r.n });
   P = {}; MID.forEach(function (m) { P[m[0]] = m[1] });
   PAIRS = [];
   STAGE_PAIRS = [];
